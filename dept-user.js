@@ -43,7 +43,7 @@ function renderBreadcrumb(path) {
 
 /* ========== 部门与人员数据 ========== */
 const departments = [
-  { id: 0, name: '农民工工资保函平台' },
+  { id: 0, name: '陕西省农民工工资保函平台' },
   { id: 1, name: '西安人社局', parent: 0 },
   { id: 2, name: '汉中人社局', parent: 0 }
 ];
