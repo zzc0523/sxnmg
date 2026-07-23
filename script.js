@@ -175,4 +175,28 @@ document.addEventListener('DOMContentLoaded', () => {
   bindTabs();
   bindNavHover();
   bindCitySelector();
+  bindFloatingLogin();
 });
+
+/* ========== 右侧悬浮登录入口 ========== */
+function bindFloatingLogin() {
+  const panel = document.getElementById('floating-login');
+  if (!panel) return;
+  const targetMap = {
+    unit: null,        // 施工单位：暂未对接页面
+    regulator: 'admin.html', // 监管部门 -> 金融产品管理
+    finance: null      // 金融机构：暂未对接页面
+  };
+  panel.querySelectorAll('.login-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      const key = item.dataset.target;
+      const target = targetMap[key];
+      if (target) {
+        window.location.href = target;
+      } else {
+        const labels = { unit: '施工单位', finance: '金融机构' };
+        alert(`${labels[key] || key}登录入口（演示占位）`);
+      }
+    });
+  });
+}
