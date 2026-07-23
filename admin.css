@@ -179,6 +179,26 @@
 
 .admin-layout.collapsed .menu-item > span { display: none; }
 
+.menu-item.level-1 { padding-left: 28px; }
+.menu-item.level-2 { padding-left: 48px; }
+.menu-item.level-3 { padding-left: 68px; }
+.admin-layout.collapsed .menu-item.level-1,
+.admin-layout.collapsed .menu-item.level-2,
+.admin-layout.collapsed .menu-item.level-3 { padding: 0 14px; justify-content: center; }
+
+.menu-item.has-sub .menu-arrow {
+  font-style: normal;
+  font-size: 10px;
+  color: #c0c4cc;
+  width: 12px;
+  text-align: center;
+}
+.menu-item.has-sub .menu-arrow::before { content: "▼"; }
+.menu-item.has-sub.open .menu-arrow::before { content: "▲"; }
+.menu-item.has-sub.open .menu-arrow { color: #1e6df0; }
+
+.menu-item:not(.has-sub) .menu-arrow { display: none; }
+
 .sidebar-collapse-btn {
   position: absolute;
   bottom: 16px;

@@ -6,6 +6,41 @@ const menuPageMap = {
   'dept-user': 'dept-user.html'
 };
 
+/* 面包屑：key -> 完整路径 */
+const breadcrumbMap = {
+  unit: '监管菜单 / 施工单位管理',
+  org: '监管菜单 / 金融机构管理',
+  product: '监管菜单 / 金融产品管理',
+  project: '监管菜单 / 项目管理',
+  guarantee: '监管菜单 / 保函管理',
+  stat: '监管菜单 / 数据统计',
+  ops: '运营管理',
+  portal: '运营管理 / 门户管理',
+  carousel: '运营管理 / 门户管理 / 轮播图管理',
+  publish: '运营管理 / 门户管理 / 发布内容管理',
+  verify: '运营管理 / 门户管理 / 保函验真',
+  system: '运营管理 / 系统管理',
+  log: '运营管理 / 系统管理 / 操作日志',
+  role: '运营管理 / 系统管理 / 角色管理',
+  'dept-user': '运营管理 / 系统管理 / 部门与人员管理',
+  oversight: '监管菜单'
+};
+
+function renderBreadcrumb(path) {
+  const bar = document.querySelector('.breadcrumb-bar');
+  if (!bar) return;
+  const parts = path.split('/').map((s) => s.trim());
+  const html = parts
+    .map((p, idx) => {
+      const isLast = idx === parts.length - 1;
+      const cls = isLast ? 'crumb current' : 'crumb';
+      const sep = isLast ? '' : '<span class="crumb-sep">/</span>';
+      return `<span class="${cls}">${p}</span>${sep}`;
+    })
+    .join('');
+  bar.innerHTML = html;
+}
+
 /* ========== 月份序列 ========== */
 const months = [
   '2025-07', '2025-08', '2025-09', '2025-10', '2025-11', '2025-12',
@@ -186,21 +221,16 @@ function bindChartTabs() {
 function bindSidebar() {
   document.querySelectorAll('.sidebar-menu .menu-item').forEach((item) => {
     item.addEventListener('click', () => {
+      const key = item.dataset.key;
+      // has-sub 父节点：仅折叠/展开，不跳转
+      if (item.classList.contains('has-sub')) {
+        item.classList.toggle('open');
+        return;
+      }
+      // 叶子节点：设激活态、更新面包屑、跳转
       document.querySelectorAll('.sidebar-menu .menu-item').forEach((i) => i.classList.remove('active'));
       item.classList.add('active');
-      const key = item.dataset.key;
-      const name = item.querySelector('span')?.textContent || item.textContent.trim();
-      const crumb = document.querySelector('.breadcrumb-bar .crumb.current');
-      const map = {
-        product: '金融产品管理',
-        project: '项目管理',
-        unit: '施工单位管理',
-        org: '金融机构管理',
-        guarantee: '保函管理',
-        stat: '数据统计',
-        ops: '运营管理'
-      };
-      if (crumb) crumb.textContent = map[key] || name;
+      if (key && breadcrumbMap[key]) renderBreadcrumb(breadcrumbMap[key]);
       const target = menuPageMap[key];
       if (target && !location.pathname.endsWith(target)) {
         window.location.href = target;

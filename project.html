@@ -32,19 +32,34 @@
           <span class="sidebar-collapse-caret" id="caret-toggle" title="折叠菜单">▲</span>
         </div>
         <ul class="sidebar-menu">
-          <li class="menu-item" data-key="unit">施工单位管理</li>
-          <li class="menu-item has-sub" data-key="org">
-            <span>金融机构管理</span>
-            <i class="menu-arrow">›</i>
+          <li class="menu-item has-sub open" data-key="oversight">
+            <span>监管菜单</span>
+            <i class="menu-arrow"></i>
           </li>
-          <li class="menu-item" data-key="product">金融产品管理</li>
-          <li class="menu-item active" data-key="project">项目管理</li>
-          <li class="menu-item has-sub" data-key="guarantee">
-            <span>保函管理</span>
-            <i class="menu-arrow">›</i>
+          <li class="menu-item level-1" data-key="unit">施工单位管理</li>
+          <li class="menu-item level-1" data-key="org">金融机构管理</li>
+          <li class="menu-item level-1" data-key="product">金融产品管理</li>
+          <li class="menu-item level-1 active" data-key="project">项目管理</li>
+          <li class="menu-item level-1" data-key="guarantee">保函管理</li>
+          <li class="menu-item level-1" data-key="stat">数据统计</li>
+          <li class="menu-item has-sub open" data-key="ops">
+            <span>运营管理</span>
+            <i class="menu-arrow"></i>
           </li>
-          <li class="menu-item" data-key="stat">数据统计</li>
-          <li class="menu-item" data-key="ops">运营管理</li>
+          <li class="menu-item level-1 has-sub open" data-key="portal">
+            <span>门户管理</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-2" data-key="carousel">轮播图管理</li>
+          <li class="menu-item level-2" data-key="publish">发布内容管理</li>
+          <li class="menu-item level-2" data-key="verify">保函验真</li>
+          <li class="menu-item level-1 has-sub open" data-key="system">
+            <span>系统管理</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-2" data-key="log">操作日志</li>
+          <li class="menu-item level-2" data-key="role">角色管理</li>
+          <li class="menu-item level-2" data-key="dept-user">部门与人员管理</li>
         </ul>
         <button class="sidebar-collapse-btn" id="collapse-btn" title="折叠侧边栏">‹</button>
       </aside>

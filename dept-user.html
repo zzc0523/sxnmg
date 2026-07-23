@@ -27,32 +27,39 @@
     <div class="admin-wrap">
       <!-- 左侧监管菜单（嵌套子菜单） -->
       <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">监管菜单</span>
+          <span class="sidebar-collapse-caret" id="caret-toggle" title="折叠菜单">▲</span>
+        </div>
         <ul class="sidebar-menu">
-          <li class="menu-item level-1 has-sub" data-key="oversight">
+          <li class="menu-item has-sub open" data-key="oversight">
             <span>监管菜单</span>
             <i class="menu-arrow"></i>
           </li>
-          <li class="menu-item level-1 has-sub open" data-key="ops">
+          <li class="menu-item level-1" data-key="unit">施工单位管理</li>
+          <li class="menu-item level-1" data-key="org">金融机构管理</li>
+          <li class="menu-item level-1" data-key="product">金融产品管理</li>
+          <li class="menu-item level-1" data-key="project">项目管理</li>
+          <li class="menu-item level-1" data-key="guarantee">保函管理</li>
+          <li class="menu-item level-1" data-key="stat">数据统计</li>
+          <li class="menu-item has-sub open" data-key="ops">
             <span>运营管理</span>
             <i class="menu-arrow"></i>
           </li>
-          <li class="menu-item level-2 has-sub" data-key="portal">
+          <li class="menu-item level-1 has-sub open" data-key="portal">
             <span>门户管理</span>
             <i class="menu-arrow"></i>
           </li>
-          <li class="menu-item level-2 has-sub open" data-key="system">
+          <li class="menu-item level-2" data-key="carousel">轮播图管理</li>
+          <li class="menu-item level-2" data-key="publish">发布内容管理</li>
+          <li class="menu-item level-2" data-key="verify">保函验真</li>
+          <li class="menu-item level-1 has-sub open" data-key="system">
             <span>系统管理</span>
             <i class="menu-arrow"></i>
           </li>
-          <li class="menu-item level-3" data-key="log">
-            <span>操作日志</span>
-          </li>
-          <li class="menu-item level-3" data-key="role">
-            <span>角色管理</span>
-          </li>
-          <li class="menu-item level-2 active" data-key="dept-user">
-            <span>部门与人员管理</span>
-          </li>
+          <li class="menu-item level-2" data-key="log">操作日志</li>
+          <li class="menu-item level-2" data-key="role">角色管理</li>
+          <li class="menu-item level-2 active" data-key="dept-user">部门与人员管理</li>
         </ul>
         <button class="sidebar-collapse-btn" id="collapse-btn" title="折叠侧边栏">‹</button>
       </aside>
@@ -87,23 +94,28 @@
                 </button>
               </div>
               <ul class="dept-list" id="dept-list">
-                <li class="dept-item active" data-dept="0">
-                  <svg class="dept-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                    <path fill="currentColor" d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10z"/>
-                  </svg>
-                  农民工工资保函平台
-                </li>
-                <li class="dept-item" data-dept="1">
-                  <svg class="dept-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                    <path fill="currentColor" d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10z"/>
-                  </svg>
-                  西安人社局
-                </li>
-                <li class="dept-item" data-dept="2">
-                  <svg class="dept-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                    <path fill="currentColor" d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10z"/>
-                  </svg>
-                  汉中人社局
+                <li class="dept-group">
+                  <div class="dept-item active has-sub open" data-dept="0">
+                    <svg class="dept-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                      <path fill="currentColor" d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10z"/>
+                    </svg>
+                    <span class="dept-name">农民工工资保函平台</span>
+                    <i class="dept-arrow"></i>
+                  </div>
+                  <ul class="dept-sub">
+                    <li class="dept-item" data-dept="1">
+                      <svg class="dept-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                        <path fill="currentColor" d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10z"/>
+                      </svg>
+                      <span class="dept-name">西安人社局</span>
+                    </li>
+                    <li class="dept-item" data-dept="2">
+                      <svg class="dept-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                        <path fill="currentColor" d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10z"/>
+                      </svg>
+                      <span class="dept-name">汉中人社局</span>
+                    </li>
+                  </ul>
                 </li>
               </ul>
             </div>
@@ -207,21 +219,26 @@
 
               <!-- 数据表格 -->
               <div class="panel">
-                <table class="data-table" id="data-table">
-                  <thead>
-                    <tr>
-                      <th>联系方式</th>
-                      <th>部门</th>
-                      <th style="width:90px;">状态</th>
-                      <th style="width:100px;">是否离职</th>
-                      <th style="width:130px;">角色</th>
-                      <th style="width:160px;">数据权限</th>
-                      <th style="width:170px;">最后登录时间</th>
-                      <th style="width:280px;">操作</th>
-                    </tr>
-                  </thead>
-                  <tbody id="emp-tbody"></tbody>
-                </table>
+                <div class="table-scroll">
+                  <table class="data-table" id="data-table">
+                    <thead>
+                      <tr>
+                        <th style="width:130px;">账号</th>
+                        <th style="width:110px;">姓名</th>
+                        <th style="width:130px;">昵称</th>
+                        <th style="width:150px;">联系方式</th>
+                        <th style="width:170px;">部门</th>
+                        <th style="width:90px;">状态</th>
+                        <th style="width:100px;">是否离职</th>
+                        <th style="width:130px;">角色</th>
+                        <th style="width:160px;">数据权限</th>
+                        <th style="width:170px;">最后登录时间</th>
+                        <th style="width:300px;">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody id="emp-tbody"></tbody>
+                  </table>
+                </div>
                 <div class="pager" id="emp-pager">
                   <span class="pager-info">共 <em id="total-count">2</em> 条</span>
                   <span class="pager-size">10条/页 <i class="caret"></i></span>

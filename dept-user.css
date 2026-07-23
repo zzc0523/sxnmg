@@ -1,26 +1,5 @@
-/* ========== 嵌套子菜单层级 ========== */
-.menu-item.level-1 { padding-left: 18px; }
-.menu-item.level-2 { padding-left: 38px; }
-.menu-item.level-3 { padding-left: 58px; }
-
-.menu-item.has-sub .menu-arrow {
-  font-style: normal;
-  font-size: 10px;
-  color: #c0c4cc;
-  width: 12px;
-  text-align: center;
-}
-
-.menu-item.has-sub .menu-arrow::before { content: "▼"; }
-.menu-item.has-sub.open .menu-arrow::before { content: "▲"; }
-.menu-item.has-sub.open .menu-arrow { color: #1e6df0; }
-.menu-item:not(.has-sub) .menu-arrow { display: none; }
-
-.admin-layout.collapsed .menu-item.level-1,
-.admin-layout.collapsed .menu-item.level-2,
-.admin-layout.collapsed .menu-item.level-3 { padding: 0 14px; justify-content: center; }
-.admin-layout.collapsed .menu-item > span,
-.admin-layout.collapsed .menu-item .menu-arrow { display: none; }
+/* ========== 嵌套子菜单层级（由 admin.css 统一控制） ========== */
+/* indent/arrow/collapse 规则统一在 admin.css，dept-user 只保留页面特有样式 */
 
 /* ========== 左右双栏布局 ========== */
 .dept-user-panes {
@@ -103,6 +82,49 @@
 
 .dept-item:hover .dept-icon { color: #1e6df0; }
 .dept-item.active .dept-icon { color: #1e6df0; }
+
+/* 组织树：父子层级 */
+.dept-group > .dept-item.has-sub {
+  font-weight: 600;
+  color: #303133;
+}
+
+.dept-arrow {
+  margin-left: auto;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #909399;
+  transition: transform 0.18s;
+}
+
+.dept-item.has-sub.open .dept-arrow {
+  transform: rotate(180deg);
+}
+
+.dept-sub {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.dept-sub .dept-item {
+  padding-left: 42px;
+  height: 38px;
+  font-size: 13px;
+}
+
+.dept-sub .dept-item.active::before {
+  display: none;
+}
+
+.dept-sub .dept-item.active {
+  color: #1e6df0;
+  background: #ecf2ff;
+  font-weight: 500;
+}
 
 /* 数据权限：列表只读标签 */
 .tag-perm-all { background: #ecf2ff; color: #1e6df0; }
@@ -288,6 +310,35 @@
 .data-table tbody td.col-contact,
 .data-table tbody td.col-time {
   color: #909399;
+}
+
+/* ========== 用户列表：列宽固定 + 操作列固定 ========== */
+.table-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.data-table {
+  table-layout: fixed;
+}
+
+/* 操作列固定在右侧 */
+.data-table thead th:last-child,
+.data-table tbody td:last-child {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  background: #fff;
+  box-shadow: -6px 0 8px -6px rgba(0, 0, 0, 0.08);
+}
+
+.data-table thead th:last-child {
+  background: #fafbff;
+  z-index: 3;
+}
+
+.data-table tbody tr:hover td:last-child {
+  background: #fafbff;
 }
 
 /* ========== 响应式 ========== */
