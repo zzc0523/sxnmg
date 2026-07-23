@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>项目管理 - 农民工工资电子保函服务平台</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body class="admin-body-page">
+  <div class="admin-layout">
+    <!-- 顶部条 -->
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div class="header-logo">农民工工资电子保函服务平台</div>
+        <div class="header-user" id="header-user">
+          <span class="user-avatar">超</span>
+          <span class="user-name">超管</span>
+          <svg class="user-caret" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+            <path fill="currentColor" d="M7 10l5 5 5-5z"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-wrap">
+      <!-- 左侧监管菜单 -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">监管菜单</span>
+          <span class="sidebar-collapse-caret" id="caret-toggle" title="折叠菜单">▲</span>
+        </div>
+        <ul class="sidebar-menu">
+          <li class="menu-item" data-key="unit">施工单位管理</li>
+          <li class="menu-item has-sub" data-key="org">
+            <span>金融机构管理</span>
+            <i class="menu-arrow">›</i>
+          </li>
+          <li class="menu-item" data-key="product">金融产品管理</li>
+          <li class="menu-item active" data-key="project">项目管理</li>
+          <li class="menu-item has-sub" data-key="guarantee">
+            <span>保函管理</span>
+            <i class="menu-arrow">›</i>
+          </li>
+          <li class="menu-item" data-key="stat">数据统计</li>
+          <li class="menu-item" data-key="ops">运营管理</li>
+        </ul>
+        <button class="sidebar-collapse-btn" id="collapse-btn" title="折叠侧边栏">‹</button>
+      </aside>
+
+      <!-- 右侧内容 -->
+      <div class="admin-content">
+        <!-- 面包屑 -->
+        <div class="breadcrumb-bar">
+          <span class="crumb">监管菜单</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb current">项目管理</span>
+        </div>
+
+        <main class="admin-main">
+          <!-- 筛选条件 -->
+          <div class="panel admin-panel">
+            <form class="filter-form" id="filter-form" onsubmit="return false;">
+              <div class="filter-item">
+                <label class="filter-label">项目名称</label>
+                <input type="text" class="filter-input" id="f-name" placeholder="请输入" />
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">标段编号</label>
+                <input type="text" class="filter-input" id="f-bid" placeholder="请输入" />
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">项目来源</label>
+                <div class="filter-select">
+                  <select id="f-source">
+                    <option value="">请选择</option>
+                    <option value="监管部门同步">监管部门同步</option>
+                    <option value="自主录入">自主录入</option>
+                    <option value="第三方同步">第三方同步</option>
+                  </select>
+                  <i class="caret"></i>
+                </div>
+              </div>
+              <div class="filter-actions">
+                <button type="button" class="btn btn-primary" id="btn-search">
+                  <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                    <path fill="currentColor" d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>
+                  </svg>
+                  查询
+                </button>
+                <button type="button" class="btn btn-warning" id="btn-reset">重置</button>
+                <button class="icon-btn" id="btn-col-settings" title="列设置">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.4-1-2 3.4L4.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 操作栏 -->
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <button class="btn btn-import" id="btn-import">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                  <path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                </svg>
+                导入
+              </button>
+            </div>
+            <div class="toolbar-right">
+              <button class="icon-btn" id="btn-col-settings-2" title="列设置">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.4-1-2 3.4L4.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- 数据表格 -->
+          <div class="panel">
+            <table class="data-table project-table" id="data-table">
+              <thead>
+                <tr>
+                  <th class="th-check" style="width:44px;"><label class="th-check-box"><input type="checkbox" id="check-all" /><span class="th-check-mark"></span></label></th>
+                  <th class="th-sort" data-sort="name">项目名称 <i class="sort-icon"></i></th>
+                  <th class="th-sort" data-sort="bid">标段名称 <i class="sort-icon"></i></th>
+                  <th class="th-sort" data-sort="bought">是否购买保函 <i class="sort-icon"></i></th>
+                  <th class="th-sort" data-sort="policy">保单号 <i class="sort-icon"></i></th>
+                  <th class="th-sort" data-sort="source">项目来源 <i class="sort-icon"></i></th>
+                  <th>创建人</th>
+                  <th style="width:170px;">创建时间</th>
+                  <th style="width:140px;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="project-tbody"></tbody>
+            </table>
+            <div class="pager" id="project-pager">
+              <span class="pager-info">共 <em id="total-count">32</em> 条</span>
+              <span class="pager-size">10条/页 <i class="caret"></i></span>
+              <button class="pg-btn prev" id="pg-prev" disabled>‹</button>
+              <span class="pg-nums" id="pg-nums"></span>
+              <button class="pg-btn next" id="pg-next">›</button>
+              <span class="pager-info">前往 <input type="text" id="pg-jump" value="1" /> 页</span>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="project.js"></script>
+</body>
+</html>

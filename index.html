@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>农民工工资电子保函服务平台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">
+        <span class="logo-text">农民工工资电子保函服务平台</span>
+      </div>
+
+      <nav class="nav">
+        <div class="user-menu">
+          <span class="user-pin">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+          </span>
+          <span>农民工工资</span>
+          <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+            <path fill="currentColor" d="M7 10l5 5 5-5z"/>
+          </svg>
+        </div>
+        <ul class="nav-list">
+          <li class="active"><a href="#">首页</a></li>
+          <li><a href="#">保函产品</a></li>
+          <li><a href="#">保函验真</a></li>
+          <li><a href="#">保证金申报</a></li>
+          <li><a href="#">保函申请</a></li>
+          <li><a href="#">政策法规</a></li>
+          <li><a href="#">帮助中心</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero 主视觉区 -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1 class="hero-title">让农民工安"薪"，保函守护血汗钱</h1>
+        <h2 class="hero-subtitle">政府强制+金融保障双保险</h2>
+        <p class="hero-desc">
+          农民工工资保函是施工单位向金融机构申请开立的担保凭证。<br/>
+          当企业拖欠工资时，由金融机构直接向农民工支付工资，保障<br/>
+          农民工按时足额获得劳动报酬，是响应国家根治欠薪政策的金<br/>
+          融利器。
+        </p>
+        <div class="hero-pager"><span class="dot active"></span><span class="dot"></span></div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/hero-illustration.png" alt="农民工保函守护" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 主体内容区 -->
+  <main class="main">
+    <!-- 保函产品 -->
+    <section class="section">
+      <div class="section-header">
+        <h3 class="section-title">保函产品-电子保函</h3>
+      </div>
+      <div class="region-bar" id="region-bar">
+        <div class="region-title">
+          <span class="region-pin">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+          </span>
+          选择地区
+        </div>
+        <div class="region-tags" id="region-tags">
+          <span class="region-tag active" data-city="">全省</span>
+          <span class="region-tag" data-city="西安">西安市</span>
+          <span class="region-tag" data-city="铜川">铜川市</span>
+          <span class="region-tag" data-city="宝鸡">宝鸡市</span>
+          <span class="region-tag" data-city="咸阳">咸阳市</span>
+          <span class="region-tag" data-city="渭南">渭南市</span>
+          <span class="region-tag" data-city="延安">延安市</span>
+          <span class="region-tag" data-city="汉中">汉中市</span>
+          <span class="region-tag" data-city="榆林">榆林市</span>
+          <span class="region-tag" data-city="安康">安康市</span>
+          <span class="region-tag" data-city="商洛">商洛市</span>
+          <span class="region-tag" data-city="杨凌">杨凌示范区</span>
+        </div>
+      </div>
+      <div class="product-list">
+        <div class="product-card card-bank" data-city="全国">
+          <div class="product-tag">银行保函</div>
+          <div class="product-info">
+            <div class="product-logo">
+              <span class="bank-xw">XW</span>
+              <div class="bank-text">
+                <div class="bank-name">新网银行</div>
+                <div class="bank-sub">四川新网银行股份有限公司</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card card-insurance" data-city="全国">
+          <div class="product-tag">保险保函</div>
+          <div class="product-info">
+            <div class="product-logo">
+              <span class="ins-logo">
+                <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#1e6df0" d="M12 2L4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg>
+              </span>
+              <div class="bank-text">
+                <div class="bank-name">中国大地保险</div>
+                <div class="bank-sub">中国大地财产保险股份有限公司</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card card-guarantee" data-city="西安,铜川,宝鸡,咸阳,渭南,延安,汉中,榆林,安康,商洛,杨凌">
+          <div class="product-tag">担保保函</div>
+          <div class="product-info">
+            <div class="product-logo">
+              <span class="gua-logo">
+                <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#ff7a00" d="M12 2L4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg>
+              </span>
+              <div class="bank-text">
+                <div class="bank-name">黄河鼎信</div>
+                <div class="bank-sub">陕西某地鼎信担保有限公司</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 政策法规 -->
+    <section class="section">
+      <div class="section-header">
+        <h3 class="section-title">政策法规</h3>
+      </div>
+      <div class="panel">
+        <table class="policy-table">
+          <thead>
+            <tr>
+              <th style="width:60px;">序号</th>
+              <th>标题</th>
+            </tr>
+          </thead>
+          <tbody id="policy-tbody"></tbody>
+        </table>
+        <div class="pager" id="policy-pager">
+          <span class="pager-info">共 <em>1</em> 条</span>
+          <span class="pager-size">10条/页 <i class="caret"></i></span>
+          <button class="pg-btn prev" disabled>‹</button>
+          <button class="pg-num active">1</button>
+          <button class="pg-btn next" disabled>›</button>
+          <span class="pager-info">前往 <input type="text" value="1" /> 页</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 帮助中心 -->
+    <section class="section">
+      <div class="section-header">
+        <h3 class="section-title">帮助中心</h3>
+      </div>
+      <div class="panel">
+        <div class="tabs">
+          <div class="tab active" data-tab="faq">常见问题</div>
+          <div class="tab" data-tab="manual">操作手册</div>
+        </div>
+        <ul class="help-list" id="help-list"></ul>
+        <div class="pager" id="help-pager">
+          <span class="pager-info">共 <em>1</em> 条</span>
+          <span class="pager-size">10条/页 <i class="caret"></i></span>
+          <button class="pg-btn prev" disabled>‹</button>
+          <button class="pg-num active">1</button>
+          <button class="pg-btn next" disabled>›</button>
+          <span class="pager-info">前往 <input type="text" value="1" /> 页</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 左下角悬浮客服按钮 -->
+  <div class="floating-btn" title="客服">
+    <span>作</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

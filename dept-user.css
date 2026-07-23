@@ -1,0 +1,311 @@
+/* ========== 嵌套子菜单层级 ========== */
+.menu-item.level-1 { padding-left: 18px; }
+.menu-item.level-2 { padding-left: 38px; }
+.menu-item.level-3 { padding-left: 58px; }
+
+.menu-item.has-sub .menu-arrow {
+  font-style: normal;
+  font-size: 10px;
+  color: #c0c4cc;
+  width: 12px;
+  text-align: center;
+}
+
+.menu-item.has-sub .menu-arrow::before { content: "▼"; }
+.menu-item.has-sub.open .menu-arrow::before { content: "▲"; }
+.menu-item.has-sub.open .menu-arrow { color: #1e6df0; }
+.menu-item:not(.has-sub) .menu-arrow { display: none; }
+
+.admin-layout.collapsed .menu-item.level-1,
+.admin-layout.collapsed .menu-item.level-2,
+.admin-layout.collapsed .menu-item.level-3 { padding: 0 14px; justify-content: center; }
+.admin-layout.collapsed .menu-item > span,
+.admin-layout.collapsed .menu-item .menu-arrow { display: none; }
+
+/* ========== 左右双栏布局 ========== */
+.dept-user-panes {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+/* 左：部门列表面板 */
+.pane-left {
+  width: 260px;
+  flex-shrink: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.pane-left-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f0f2f5;
+  background: #fafbff;
+  flex-shrink: 0;
+}
+
+.btn-sm {
+  height: 28px;
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: 3px;
+}
+
+.dept-list {
+  padding: 6px 0;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.dept-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  font-size: 14px;
+  color: #5a6478;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.18s;
+  user-select: none;
+}
+
+.dept-item:hover {
+  color: #1e6df0;
+  background: #fafbff;
+}
+
+.dept-item.active {
+  color: #1e6df0;
+  background: #ecf2ff;
+  font-weight: 500;
+}
+
+.dept-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #1e6df0;
+}
+
+.dept-icon {
+  flex-shrink: 0;
+  color: #909399;
+  transition: color 0.18s;
+}
+
+.dept-item:hover .dept-icon { color: #1e6df0; }
+.dept-item.active .dept-icon { color: #1e6df0; }
+
+/* 数据权限：列表只读标签 */
+.tag-perm-all { background: #ecf2ff; color: #1e6df0; }
+.tag-perm-dept { background: #eaf6ef; color: #2f9e63; }
+.tag-perm-self { background: #fff3e8; color: #e8820c; }
+
+/* ========== 数据权限维护弹窗 ========== */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 30, 50, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  animation: modal-pop 0.18s ease;
+}
+
+@keyframes modal-pop {
+  from { transform: translateY(8px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f0f2f5;
+  background: #fafbff;
+}
+
+.modal-title { font-size: 15px; font-weight: 600; color: #2b3445; }
+
+.modal-close {
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  color: #909399;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.modal-close:hover { color: #1e6df0; }
+
+.modal-body { padding: 18px; }
+
+.modal-sub {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 14px;
+}
+
+.modal-body .perm-radio { font-size: 14px; padding: 9px 10px; }
+
+.modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid #f0f2f5;
+  background: #fafbff;
+}
+
+/* 右：人员筛选+表格区 */
+.pane-right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ========== 展开/收起按钮 ========== */
+.btn-toggle-advanced {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  background: #fff;
+  color: #909399;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s;
+}
+
+.btn-toggle-advanced:hover {
+  color: #1e6df0;
+  border-color: #1e6df0;
+  background: #f5f8ff;
+}
+
+.btn-toggle-advanced.open svg { transform: rotate(180deg); }
+.btn-toggle-advanced svg { transition: transform 0.2s; }
+
+/* 高级筛选区 */
+.filter-advanced {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed #f0f2f5;
+}
+
+.filter-advanced[hidden] { display: none; }
+
+/* ========== 工具栏拆分 ========== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ========== 标签 / 徽标 ========== */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.tag-success { background: #e8f7ee; color: #2bb673; }
+.tag-info    { background: #ecf2ff; color: #1e6df0; }
+.tag-warning { background: #fdf2e8; color: #ff7a00; }
+.tag-danger  { background: #fdf2f2; color: #f56c6c; }
+.tag-role    { background: #ecf2ff; color: #1e6df0; border: 1px solid #b4d0ff; }
+
+/* ========== 操作列：文字链接 ========== */
+.col-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  white-space: nowrap;
+}
+
+.act-link {
+  color: #1e6df0;
+  font-size: 13px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.18s;
+}
+
+.act-link:hover { color: #4f8cff; text-decoration: underline; }
+
+.act-link.danger { color: #f56c6c; }
+.act-link.danger:hover { color: #f89898; }
+
+/* ========== 表格列宽适配 ========== */
+.data-table tbody td.col-dept {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.data-table tbody td.col-contact,
+.data-table tbody td.col-time {
+  color: #909399;
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 1100px) {
+  .dept-user-panes { flex-direction: column; }
+  .pane-left { width: 100%; }
+  .dept-list { max-height: 240px; }
+}
+
+@media (max-width: 700px) {
+  .col-actions { gap: 4px 8px; font-size: 12px; }
+  .data-table thead th,
+  .data-table tbody td { padding: 10px 8px; font-size: 13px; }
+}
+
+/* ========== 分页器数字组 ========== */
+.pg-nums {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

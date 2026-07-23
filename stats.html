@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据统计 - 农民工工资电子保函服务平台</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="stats.css" />
+</head>
+<body class="admin-body-page">
+  <div class="admin-layout">
+    <!-- 顶部条 -->
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div class="header-logo">农民工工资电子保函服务平台</div>
+        <div class="header-user" id="header-user">
+          <span class="user-avatar">超</span>
+          <span class="user-name">超管</span>
+          <svg class="user-caret" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+            <path fill="currentColor" d="M7 10l5 5 5-5z"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-wrap">
+      <!-- 左侧监管菜单 -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">监管菜单</span>
+          <span class="sidebar-collapse-caret" id="caret-toggle" title="折叠菜单">▼</span>
+        </div>
+        <ul class="sidebar-menu">
+          <li class="menu-item" data-key="unit">施工单位管理</li>
+          <li class="menu-item has-sub" data-key="org">
+            <span>金融机构管理</span>
+            <i class="menu-arrow">›</i>
+          </li>
+          <li class="menu-item" data-key="product">金融产品管理</li>
+          <li class="menu-item" data-key="project">项目管理</li>
+          <li class="menu-item has-sub" data-key="guarantee">
+            <span>保函管理</span>
+            <i class="menu-arrow">›</i>
+          </li>
+          <li class="menu-item active" data-key="stat">数据统计</li>
+          <li class="menu-item has-sub" data-key="ops">
+            <span>运营管理</span>
+            <i class="menu-arrow">›</i>
+          </li>
+        </ul>
+        <button class="sidebar-collapse-btn" id="collapse-btn" title="折叠侧边栏">‹</button>
+      </aside>
+
+      <!-- 右侧内容 -->
+      <div class="admin-content">
+        <!-- 面包屑 -->
+        <div class="breadcrumb-bar">
+          <span class="crumb">监管菜单</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb current">数据统计</span>
+        </div>
+
+        <main class="admin-main">
+          <!-- 页面 Tab 徽标 -->
+          <div class="page-tab">
+            <span class="page-tab-text">数据统计</span>
+          </div>
+
+          <!-- 全省 / 地市筛选 -->
+          <div class="stats-region">
+            <div class="stats-region-title">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+              </svg>
+              统计范围
+            </div>
+            <div class="stats-region-tags" id="stats-region-tags">
+              <button class="stats-region-tag active" data-city="">全省</button>
+              <button class="stats-region-tag" data-city="西安市">西安市</button>
+              <button class="stats-region-tag" data-city="铜川市">铜川市</button>
+              <button class="stats-region-tag" data-city="宝鸡市">宝鸡市</button>
+              <button class="stats-region-tag" data-city="咸阳市">咸阳市</button>
+              <button class="stats-region-tag" data-city="渭南市">渭南市</button>
+              <button class="stats-region-tag" data-city="延安市">延安市</button>
+              <button class="stats-region-tag" data-city="汉中市">汉中市</button>
+              <button class="stats-region-tag" data-city="榆林市">榆林市</button>
+              <button class="stats-region-tag" data-city="安康市">安康市</button>
+              <button class="stats-region-tag" data-city="商洛市">商洛市</button>
+              <button class="stats-region-tag" data-city="杨凌示范区">杨凌示范区</button>
+            </div>
+          </div>
+
+          <!-- 统计卡片 -->
+          <div class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+              <div class="stat-num" data-key="amount">-</div>
+              <div class="stat-label">总保证金金额</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" data-key="guarantee">-</div>
+              <div class="stat-label">总保函</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" data-key="visit">-</div>
+              <div class="stat-label">总访问量</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" data-key="units">-</div>
+              <div class="stat-label">已注册施工单位数</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" data-key="completed">-</div>
+              <div class="stat-label">已完成保函数</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" data-key="expired">-</div>
+              <div class="stat-label">已延期保函数</div>
+            </div>
+          </div>
+
+          <!-- 图表区 -->
+          <div class="panel chart-panel">
+            <div class="chart-toolbar">
+              <div class="chart-tabs" id="chart-tabs">
+                <button class="chart-tab active" data-chart="completed">完成保函数</button>
+                <button class="chart-tab" data-chart="amount">保证金金额</button>
+                <button class="chart-tab" data-chart="count">保函</button>
+              </div>
+              <div class="chart-date">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                  <path fill="currentColor" d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+                </svg>
+                <input type="text" class="date-input" value="2025-07" readonly />
+                <span class="date-sep">至</span>
+                <input type="text" class="date-input" value="2026-07" readonly />
+              </div>
+            </div>
+
+            <div class="chart-wrap">
+              <svg id="chart-svg" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMid meet"></svg>
+            </div>
+
+            <div class="chart-legend">
+              <span class="legend-dot"></span>
+              <span class="legend-text" id="legend-text">完成保函数</span>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="stats.js"></script>
+</body>
+</html>

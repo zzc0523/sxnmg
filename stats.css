@@ -1,0 +1,227 @@
+/* ========== 全省/地市筛选 ========== */
+.stats-region {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #fff;
+  border-radius: 8px;
+  padding: 14px 22px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.stats-region-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ff7a00;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.stats-region-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+}
+
+.stats-region-tag {
+  height: 30px;
+  padding: 0 16px;
+  border: 1px solid #dcdfe6;
+  border-radius: 20px;
+  background: #fff;
+  color: #606266;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.18s;
+  user-select: none;
+}
+
+.stats-region-tag:hover {
+  color: #1e6df0;
+  border-color: #b4d0ff;
+  background: #f5f8ff;
+}
+
+.stats-region-tag.active {
+  background: linear-gradient(135deg, #ff8a1f 0%, #ff7a00 100%);
+  color: #fff;
+  border-color: #ff7a00;
+  box-shadow: 0 2px 6px rgba(255, 122, 0, 0.28);
+}
+
+/* ========== 统计卡片网格 ========== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.stat-num {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1e6df0;
+  line-height: 1.2;
+  font-family: "DIN Alternate", "Helvetica Neue", Arial, sans-serif;
+}
+
+.stat-label {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #909399;
+}
+
+/* ========== 图表区 ========== */
+.chart-panel {
+  padding: 18px 22px 14px;
+}
+
+.chart-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.chart-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-tab {
+  height: 32px;
+  padding: 0 18px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  background: #fff;
+  color: #606266;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.chart-tab:hover {
+  color: #1e6df0;
+  border-color: #b4d0ff;
+}
+
+.chart-tab.active {
+  background: #1e6df0;
+  border-color: #1e6df0;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(30, 109, 240, 0.25);
+}
+
+.chart-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  background: #fff;
+  color: #606266;
+  font-size: 13px;
+}
+
+.chart-date svg { color: #909399; }
+
+.date-input {
+  border: none;
+  outline: none;
+  width: 64px;
+  font-size: 13px;
+  color: #303133;
+  background: transparent;
+  text-align: center;
+}
+
+.date-sep { color: #c0c4cc; margin: 0 2px; }
+
+/* ========== SVG 图表 ========== */
+.chart-wrap {
+  width: 100%;
+  height: 320px;
+  padding: 4px 0;
+}
+
+#chart-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#chart-svg .bar {
+  fill: #1e6df0;
+  transition: fill 0.18s;
+}
+
+#chart-svg .bar:hover { fill: #4f8cff; }
+
+#chart-svg .grid-line {
+  stroke: #ebeef5;
+  stroke-width: 1;
+}
+
+#chart-svg .axis-line {
+  stroke: #dcdfe6;
+  stroke-width: 1;
+}
+
+#chart-svg .axis-text {
+  font-size: 12px;
+  fill: #909399;
+  font-family: inherit;
+}
+
+/* ========== 图例 ========== */
+.chart-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 8px;
+  font-size: 13px;
+  color: #606266;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: #1e6df0;
+  border-radius: 2px;
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 1100px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .stats-region { padding: 12px 14px; }
+  .stats-region-title { width: 100%; }
+  .chart-toolbar { flex-direction: column; align-items: flex-start; }
+}

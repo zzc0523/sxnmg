@@ -1,0 +1,222 @@
+/* ========== 项目管理：工具栏 ========== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 导入按钮：蓝色、轻微立体阴影 */
+.btn-import {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 22px;
+  background: #1e6df0;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(30, 109, 240, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+  transition: all 0.18s;
+  user-select: none;
+}
+
+.btn-import:hover {
+  background: #4f8cff;
+  box-shadow: 0 4px 10px rgba(30, 109, 240, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+}
+
+.btn-import:active {
+  background: #1456c4;
+  box-shadow: 0 1px 3px rgba(30, 109, 240, 0.3), inset 0 1px 0 rgba(0, 0, 0, 0.08);
+  transform: translateY(1px);
+}
+
+/* ========== 项目表格：复选框列 ========== */
+.project-table .th-check,
+.project-table .td-check {
+  padding-left: 18px;
+  padding-right: 0;
+}
+
+.th-check-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  position: relative;
+  cursor: pointer;
+}
+
+.th-check-box input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.th-check-mark {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #dcdfe6;
+  border-radius: 2px;
+  background: #fff;
+  position: relative;
+  transition: all 0.18s;
+}
+
+.th-check-box:hover .th-check-mark {
+  border-color: #1e6df0;
+}
+
+.th-check-box input:checked + .th-check-mark {
+  background: #1e6df0;
+  border-color: #1e6df0;
+}
+
+.th-check-box input:checked + .th-check-mark::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.td-check .row-check {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #1e6df0;
+}
+
+/* ========== 排序表头 ========== */
+.th-sort {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.18s;
+}
+
+.th-sort:hover { color: #1e6df0; }
+
+.sort-icon {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: 6px;
+  vertical-align: middle;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #c0c4cc;
+  transition: all 0.18s;
+  position: relative;
+}
+
+.sort-icon::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -10px;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 5px solid #c0c4cc;
+}
+
+.th-sort.asc .sort-icon {
+  border-top-color: transparent;
+  border-bottom: 5px solid #1e6df0;
+  transform: translateY(-2px);
+}
+
+.th-sort.asc .sort-icon::before { display: none; }
+
+.th-sort.desc .sort-icon {
+  border-top-color: #1e6df0;
+  border-bottom-color: transparent;
+}
+
+.th-sort.desc .sort-icon::before { display: none; }
+
+/* ========== 操作列 - 查看详情按钮 ========== */
+.btn-view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 16px;
+  background: #1e6df0;
+  color: #fff;
+  font-size: 13px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.18s;
+  user-select: none;
+}
+
+.btn-view:hover { background: #4f8cff; }
+.btn-view:active { background: #1456c4; }
+
+/* ========== 单元格省略 ========== */
+.project-table .col-name {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-table .col-bid {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-table .col-bought,
+.project-table .col-policy {
+  color: #909399;
+}
+
+/* 是否购买保函状态 */
+.buy-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.buy-yes {
+  background: #e8f7ee;
+  color: #2bb673;
+}
+
+.buy-no {
+  background: #f4f4f5;
+  color: #909399;
+}
+
+/* ========== 分页器 - 数字按钮组 ========== */
+.pg-nums {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
