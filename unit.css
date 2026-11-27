@@ -1,0 +1,383 @@
+/* ========== 施工单位端首页 ========== */
+body {
+  background: #f3f6fc;
+  min-height: 100vh;
+}
+
+/* 顶部导航 */
+.site-header {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  height: 60px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+.brand {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e6df0;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.top-nav {
+  display: flex;
+  gap: 28px;
+  flex: 1;
+  margin-left: 16px;
+}
+.top-link {
+  position: relative;
+  font-size: 15px;
+  color: #303133;
+  padding: 6px 2px;
+  text-decoration: none;
+  transition: color 0.18s;
+}
+.top-link:hover { color: #1e6df0; }
+.top-link.active {
+  color: #1e6df0;
+  font-weight: 600;
+}
+.top-link.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 3px;
+  background: #1e6df0;
+  border-radius: 2px;
+}
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: #303133;
+  font-size: 14px;
+}
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1e6df0;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 主体 */
+.unit-main {
+  max-width: 1280px;
+  margin: 24px auto 80px;
+  padding: 0 24px;
+}
+
+/* 流程图区 */
+.flow-card {
+  position: relative;
+  border-radius: 12px;
+  padding: 52px 28px 22px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  overflow: hidden;
+}
+.flow-card.flow-blue {
+  background: linear-gradient(135deg, #eaf2ff 0%, #f5f9ff 100%);
+}
+.flow-card.flow-orange {
+  background: linear-gradient(135deg, #fff3e6 0%, #fff8ef 100%);
+}
+.flow-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+}
+.flow-card.flow-blue::before { background: #1e6df0; }
+.flow-card.flow-orange::before { background: #ff7a45; }
+
+.flow-title {
+  position: absolute;
+  left: 24px;
+  top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #303133;
+}
+.flow-blue .flow-title { color: #1e6df0; }
+.flow-orange .flow-title { color: #ff7a45; }
+
+.flow-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 8px;
+  padding-right: 116px; /* 给右上角立即申请按钮预留位置 */
+  box-sizing: border-box;
+}
+.flow-step {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  padding: 18px 8px 14px;
+  text-align: center;
+  color: #1e6df0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.flow-orange .flow-step { color: #ff7a45; }
+.flow-step .step-no {
+  display: inline-block;
+  font-size: 13px;
+  margin-right: 4px;
+  font-weight: 600;
+}
+.flow-step .step-icon {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.flow-apply {
+  position: absolute;
+  right: 24px;
+  top: 16px;
+  padding: 8px 18px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.flow-blue .flow-apply { background: #1e6df0; }
+.flow-orange .flow-apply { background: #ff7a45; }
+
+/* 申请记录管理 */
+.record-card {
+  background: #eaf6ec;
+  border-radius: 12px;
+  padding: 22px 26px 24px;
+  position: relative;
+}
+.record-header { margin-bottom: 6px; }
+.record-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #303133;
+  margin: 0;
+}
+
+.record-tabs {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid #d8e6da;
+  margin: 6px 0 18px;
+}
+.rec-tab {
+  position: relative;
+  padding: 10px 2px;
+  font-size: 14px;
+  color: #606266;
+  text-decoration: none;
+  transition: color 0.18s;
+}
+.rec-tab:hover { color: #1e6df0; }
+.rec-tab.active {
+  color: #1e6df0;
+  font-weight: 600;
+}
+.rec-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: #1e6df0;
+}
+
+/* 筛选区 */
+.record-filter {
+  position: relative;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  padding: 18px 60px 18px 18px;
+  margin-bottom: 18px;
+}
+.filter-row {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.filter-row:last-child { margin-bottom: 0; }
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.filter-item label {
+  font-size: 13px;
+  color: #606266;
+  white-space: nowrap;
+}
+.filter-input {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 13px;
+  color: #303133;
+  width: 220px;
+  outline: none;
+  transition: border-color 0.18s;
+}
+.filter-input:focus { border-color: #1e6df0; }
+
+.filter-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  height: 32px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity 0.18s;
+}
+.btn:hover { opacity: 0.92; }
+.btn-primary {
+  background: #1e6df0;
+  color: #fff;
+}
+.btn-warning {
+  background: #ff7a45;
+  color: #fff;
+}
+
+.setting-btn {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.setting-gear {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #909399;
+  border-radius: 50%;
+  position: relative;
+}
+.setting-gear::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px solid transparent;
+  border-top-color: #909399;
+  border-right-color: #909399;
+  border-radius: 50%;
+}
+
+/* 表格 */
+.record-table-wrap {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.record-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+}
+.record-table thead th {
+  background: #f5f7fa;
+  color: #303133;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid #ebeef5;
+  white-space: nowrap;
+}
+.record-table tbody td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #ebeef5;
+  color: #303133;
+  word-break: break-all;
+}
+.record-table tbody tr:hover { background: #fafbff; }
+
+.row-link {
+  color: #1e6df0;
+  text-decoration: none;
+  margin-right: 12px;
+}
+.row-link:hover { text-decoration: underline; }
+
+/* 浮动立即申请按钮组 */
+.fab-group {
+  position: fixed;
+  right: 28px;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 30;
+}
+.fab {
+  border: none;
+  border-radius: 24px;
+  color: #fff;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.18s;
+}
+.fab:hover { transform: translateY(-1px); }
+.fab::after { content: "›"; font-size: 18px; line-height: 1; }
+.fab-blue { background: #1e6df0; }
+.fab-orange { background: #ff7a45; }

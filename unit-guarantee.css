@@ -1,0 +1,376 @@
+/* ========== 施工企业端 - 保函申请页 ========== */
+
+/* 主卡片 */
+.apply-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+  min-height: 700px;
+  overflow: hidden;
+}
+
+/* 标签页 */
+.apply-tabs {
+  display: flex;
+  border-bottom: 1px solid #ebeef5;
+  background: #fafbfc;
+  padding: 0 8px;
+}
+.apply-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 26px;
+  font-size: 14px;
+  color: #606266;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.18s, background 0.18s;
+}
+.apply-tab:hover { color: #1e6df0; }
+.apply-tab.active {
+  color: #1e6df0;
+  font-weight: 600;
+  background: #eaf2ff;
+  border-bottom-color: #1e6df0;
+}
+
+.apply-panel { display: none; padding: 24px 28px 40px; }
+.apply-panel.active { display: block; }
+
+/* 流程提示条 */
+.flow-tip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #eaf2ff;
+  border: 1px solid #c6d9ff;
+  border-radius: 6px;
+  padding: 12px 16px;
+  color: #1e6df0;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+.tip-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+  background: #1e6df0;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* 表单 */
+.apply-form { max-width: 1080px; }
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 24px;
+  margin-bottom: 20px;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.form-field label {
+  font-size: 13px;
+  color: #303133;
+  font-weight: 600;
+}
+.req { color: #f56c6c; font-style: normal; margin-right: 2px; }
+.form-control {
+  height: 38px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: #303133;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.18s;
+}
+.form-control:focus { border-color: #1e6df0; }
+.form-control.readonly { background: #f5f7fa; color: #606266; cursor: default; }
+select.form-control {
+  appearance: none;
+  padding-right: 34px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%23909399' d='M2 4l4 4 4-4z'/%3E%3C/svg%3E") no-repeat right 12px center;
+}
+.money-input { position: relative; }
+.money-input > span {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #606266;
+  font-size: 13px;
+}
+.money-input .form-control { padding-left: 28px; }
+
+/* 上传区 */
+.upload-box {
+  border: 1px dashed #dcdfe6;
+  border-radius: 6px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #909399;
+  font-size: 13px;
+  cursor: pointer;
+  background: #fafbfc;
+  transition: border-color 0.18s, background 0.18s;
+}
+.upload-box:hover,
+.upload-box.dragover { border-color: #1e6df0; background: #f5f9ff; }
+.upload-box p { margin: 0; }
+.uploaded-list {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #1e6df0;
+}
+
+/* 表单按钮 */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #ebeef5;
+  padding-top: 20px;
+  margin-top: 6px;
+}
+.btn-plain,
+.btn-solid {
+  height: 36px;
+  padding: 0 22px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-plain { border: 1px solid #dcdfe6; background: #fff; color: #606266; }
+.btn-plain:hover { border-color: #1e6df0; color: #1e6df0; }
+.btn-solid { border: 1px solid #1e6df0; background: #1e6df0; color: #fff; }
+.btn-solid:hover { opacity: 0.92; }
+
+/* 项目信息 */
+.project-info { margin-bottom: 26px; }
+.project-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #303133;
+  margin: 0 0 18px;
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 28px;
+  max-width: 1080px;
+}
+.project-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.project-field label {
+  flex: none;
+  width: 116px;
+  text-align: right;
+  font-size: 13px;
+  color: #303133;
+  white-space: nowrap;
+}
+.project-field .form-control { flex: 1; min-width: 0; }
+.input-with-btn {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+.input-with-btn .form-control { border-radius: 4px 0 0 4px; }
+.btn-select {
+  flex: none;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid #1e6df0;
+  background: #1e6df0;
+  color: #fff;
+  font-size: 13px;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-select:hover { opacity: 0.92; }
+.date-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.date-range span { color: #909399; font-size: 13px; }
+.form-control.icon-date {
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23c0c4cc' d='M5 1h1.2v2H5zm4.8 0H11v2H9.8zM2.2 4h11.6v10.8H2.2z'/%3E%3C/svg%3E") no-repeat right 10px center;
+  padding-right: 32px;
+}
+.form-control.icon-date:read-only { background-color: #f5f7fa; }
+
+/* 金融机构主卡片 */
+.inst-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+  padding: 24px 28px 40px;
+  min-height: 700px;
+}
+.inst-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #303133;
+  margin: 0 0 20px;
+}
+.inst-empty {
+  grid-column: 1 / -1;
+  padding: 48px 0;
+  text-align: center;
+  color: #909399;
+  font-size: 14px;
+  background: #fafbfc;
+  border: 1px dashed #dcdfe6;
+  border-radius: 6px;
+}
+
+/* 机构卡片网格 */
+.inst-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.inst-item {
+  border: 1px solid #ebeef5;
+  border-radius: 6px;
+  padding: 24px 16px 26px;
+  text-align: center;
+  background: #fff;
+  transition: box-shadow 0.18s, border-color 0.18s;
+}
+.inst-item:hover {
+  border-color: #c6d9ff;
+  box-shadow: 0 4px 16px rgba(30, 109, 240, 0.08);
+}
+
+/* Logo 区域 */
+.inst-logo {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.inst-logo svg { display: block; }
+.inst-logo-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+.inst-logo-cn {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.inst-logo-en {
+  font-size: 9px;
+  line-height: 1.2;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.logo-ccic { color: #1b5fa8; }
+.logo-hy { color: #c4861b; }
+.logo-xw { color: #1e6df0; }
+.logo-xw .xw-mark {
+  font-size: 28px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -2px;
+}
+.logo-xw .xw-name { color: #2b2b2b; font-size: 17px; font-weight: 600; }
+
+/* 产品与费率 */
+.inst-product {
+  font-size: 15px;
+  font-weight: 600;
+  color: #303133;
+  margin: 22px 0 12px;
+}
+.inst-rate {
+  font-size: 13px;
+  color: #909399;
+}
+.inst-rate em {
+  font-style: normal;
+  color: #ff7a45;
+  font-weight: 600;
+}
+
+/* 立即投保按钮 */
+.inst-btn {
+  margin-top: 22px;
+  min-width: 92px;
+  height: 34px;
+  border: 1px solid #1e6df0;
+  border-radius: 4px;
+  background: #fff;
+  color: #1e6df0;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.18s, color 0.18s;
+}
+.inst-btn:hover {
+  background: #1e6df0;
+  color: #fff;
+}
+
+/* 轻提示 */
+.unit-toast {
+  position: fixed;
+  left: 50%;
+  top: 84px;
+  transform: translateX(-50%) translateY(-10px);
+  background: rgba(48, 49, 51, 0.92);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.unit-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 响应式 */
+@media (max-width: 900px) {
+  .inst-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px) {
+  .inst-grid { grid-template-columns: 1fr; }
+}

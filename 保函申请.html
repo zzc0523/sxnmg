@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>保函申请 - 陕西省农民工工资电子保函服务平台</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="unit.css" />
+  <link rel="stylesheet" href="unit-guarantee.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">陕西省农民工工资电子保函服务平台</div>
+      <nav class="top-nav">
+        <a href="施工单位端.html" class="top-link" data-tab="home">首页</a>
+        <a href="javascript:void(0)" class="top-link" data-tab="cert">施工单位认证</a>
+        <a href="javascript:void(0)" class="top-link" data-tab="deposit">保证金申报</a>
+        <a href="javascript:void(0)" class="top-link active" data-tab="filing">保函申请</a>
+        <a href="javascript:void(0)" class="top-link" data-tab="record">申请记录管理</a>
+      </nav>
+      <div class="user-area">
+        <span class="avatar">柱</span>
+        <span class="user-name">西安市XX建设公司</span>
+        <i class="caret"></i>
+      </div>
+    </div>
+  </header>
+
+  <main class="unit-main">
+    <section class="apply-card">
+      <!-- 标签页 -->
+      <div class="apply-tabs">
+        <a href="javascript:void(0)" class="apply-tab active" data-panel="electronic">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M13 12l-3 4h3l-1 3 4-5h-3z"/>
+          </svg>
+          <span>电子保函</span>
+        </a>
+        <a href="javascript:void(0)" class="apply-tab" data-panel="bank">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M12 2 2 8h20L12 2zm-5.2 6L12 5.2 17.2 8H6.8zM4 10h2v8H4v-8zm7 0h2v8h-2v-8zm7 0h2v8h-2v-8zM2 20h20v2H2v-2z"/>
+          </svg>
+          <span>银行账号缴存</span>
+        </a>
+        <a href="javascript:void(0)" class="apply-tab" data-panel="offline">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/>
+          </svg>
+          <span>线下保函备案</span>
+        </a>
+      </div>
+
+      <!-- 电子保函 -->
+      <div class="apply-panel active" id="panel-electronic">
+        <!-- 地市筛选 -->
+        <div class="region-bar">
+          <div class="region-title">
+            <span class="region-pin">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+              </svg>
+            </span>
+            选择地区
+          </div>
+          <div class="region-tags" id="inst-city-tags">
+            <span class="region-tag active" data-city="">全省</span>
+            <span class="region-tag" data-city="西安">西安市</span>
+            <span class="region-tag" data-city="铜川">铜川市</span>
+            <span class="region-tag" data-city="宝鸡">宝鸡市</span>
+            <span class="region-tag" data-city="咸阳">咸阳市</span>
+            <span class="region-tag" data-city="渭南">渭南市</span>
+            <span class="region-tag" data-city="延安">延安市</span>
+            <span class="region-tag" data-city="汉中">汉中市</span>
+            <span class="region-tag" data-city="榆林">榆林市</span>
+            <span class="region-tag" data-city="安康">安康市</span>
+            <span class="region-tag" data-city="商洛">商洛市</span>
+            <span class="region-tag" data-city="杨凌">杨凌示范区</span>
+          </div>
+        </div>
+
+        <!-- 机构类型筛选 -->
+        <div class="region-bar">
+          <div class="region-title">机构类型</div>
+          <div class="region-tags" id="inst-type-tags">
+            <span class="region-tag active" data-type="">全部</span>
+            <span class="region-tag" data-type="银行">银行</span>
+            <span class="region-tag" data-type="保险公司">保险公司</span>
+            <span class="region-tag" data-type="担保公司">担保公司</span>
+          </div>
+        </div>
+
+        <h2 class="inst-title">金融机构</h2>
+        <div class="inst-grid" id="inst-grid"></div>
+      </div>
+
+      <!-- 银行账号缴存 -->
+      <div class="apply-panel" id="panel-bank">
+        <div class="flow-tip">
+          <i class="tip-icon">i</i>
+          <span>流程节点：预约开户 → 上传开户资料并电子签章 → 银行受理 → 人社备案 → 完成缴存</span>
+        </div>
+        <div class="apply-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label><i class="req">*</i>缴存企业名称</label>
+              <input type="text" class="form-control" value="西安市XX建设公司" />
+            </div>
+            <div class="form-field">
+              <label><i class="req">*</i>缴存企业统一社会信息代码</label>
+              <input type="text" class="form-control readonly" value="91610100MA6X8XX2XK" readonly />
+            </div>
+            <div class="form-field">
+              <label><i class="req">*</i>系统核定缴存金额</label>
+              <input type="text" class="form-control readonly" value="¥ 150,000.00" readonly />
+            </div>
+            <div class="form-field">
+              <label><i class="req">*</i>预约开户银行</label>
+              <select class="form-control">
+                <option>中国工商银行福州分行</option>
+                <option>中国建设银行陕西省分行</option>
+                <option>中国银行陕西省分行</option>
+                <option>交通银行陕西省分行</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label><i class="req">*</i>银行账号</label>
+              <input type="text" class="form-control" placeholder="填写对公账号" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label><i class="req">*</i>开户资料及电子签章上传</label>
+            <div class="upload-box" data-upload="bank">
+              <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+                <path fill="#1e6df0" d="M24 30V14m0 0-7 7m7-7 7 7"/>
+                <path fill="none" stroke="#1e6df0" stroke-width="3" stroke-linecap="round" d="M10 32a7 7 0 0 1 2.6-13.5A11 11 0 0 1 33 16a8 8 0 0 1 5 14.5"/>
+              </svg>
+              <p>点击或拖拽文件到此区域上传（支持PDF, JPG, 需加盖电子签章）</p>
+              <input type="file" accept=".pdf,.jpg,.jpeg" multiple hidden />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-plain" data-action="draft">保存草稿</button>
+            <button type="button" class="btn-solid" data-action="submit-bank">提交银行受理</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 线下保函备案 -->
+      <div class="apply-panel" id="panel-offline">
+        <div class="flow-tip">
+          <i class="tip-icon">i</i>
+          <span>流程节点：填写保函/保单基本信息 → 上传原件扫描件及佐证材料 → 人社核验真实性、金额与期限 → 通过后关联缴存记录</span>
+        </div>
+        <div class="apply-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label><i class="req">*</i>出具机构名称</label>
+              <input type="text" class="form-control" placeholder="填写出具保函的银行或保险公司" />
+            </div>
+            <div class="form-field">
+              <label><i class="req">*</i>保函/保单编号</label>
+              <input type="text" class="form-control" placeholder="填写纸质文件上的唯一编号" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label><i class="req">*</i>有效期截止日</label>
+              <input type="date" class="form-control" />
+            </div>
+            <div class="form-field">
+              <label><i class="req">*</i>担保金额</label>
+              <div class="money-input">
+                <span>¥</span>
+                <input type="text" class="form-control" placeholder="" />
+              </div>
+            </div>
+          </div>
+          <div class="form-field">
+            <label><i class="req">*</i>原件扫描件及佐证材料</label>
+            <div class="upload-box" data-upload="offline">
+              <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+                <path fill="#1e6df0" d="M12 5h17l9 9v29H12z"/>
+                <path fill="#fff" d="M29 5v9h9z"/>
+                <text x="24.5" y="34" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">PDF</text>
+              </svg>
+              <p>请上传加盖公章的保函/保单原件扫描件（PDF格式）</p>
+              <input type="file" accept=".pdf" hidden />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-plain" data-action="draft">保存草稿</button>
+            <button type="button" class="btn-solid" data-action="submit-offline">提交人社核验</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="unit-guarantee.js"></script>
+</body>
+</html>

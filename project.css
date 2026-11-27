@@ -174,6 +174,21 @@
 
 .btn-view:hover { background: #4f8cff; }
 .btn-view:active { background: #1456c4; }
+.project-table .col-actions { white-space: nowrap; }
+.project-table .col-actions .btn-view { margin-right: 10px; }
+.project-table .act-link { color: #1e6df0; font-size: 13px; cursor: pointer; }
+.project-table .act-link:hover { text-decoration: underline; }
+
+/* ========== 项目详情弹窗 ========== */
+.pf-modal-dialog.detail-dialog { width: 860px; }
+.detail-dialog .pf-modal-body { padding: 0; max-height: 70vh; overflow-y: auto; }
+.detail-table { font-size: 13px; }
+.detail-table tbody th,
+.detail-table tbody td { padding: 10px 14px; border-bottom: 1px solid #ebeef5; }
+.detail-table tbody th { width: 180px; text-align: right; font-weight: 400; color: #909399; background: #fafbfc; }
+.detail-table tbody td { color: #303133; word-break: break-all; }
+.detail-table tbody tr:last-child th,
+.detail-table tbody tr:last-child td { border-bottom: none; }
 
 /* ========== 单元格省略 ========== */
 .project-table .col-name {
@@ -219,4 +234,260 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+/* ========== 项目信息表单 ========== */
+.project-form-panel { padding: 22px 26px 30px; }
+.form-panel-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #ebeef5;
+}
+.form-panel-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #303133;
+  margin: 0;
+}
+.form-panel-desc { font-size: 12px; color: #909399; }
+.form-panel-desc em { color: #f56c6c; font-style: normal; }
+.pf-back {
+  margin-left: auto;
+  font-size: 13px;
+  color: #1e6df0;
+  text-decoration: none;
+}
+.pf-back:hover { text-decoration: underline; }
+
+.project-form { width: 100%; }
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 36px;
+}
+.pf-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.pf-field.pf-full { grid-column: 1 / -1; }
+.pf-label {
+  flex: none;
+  width: 190px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: right;
+  font-size: 13px;
+  color: #606266;
+  line-height: 18px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.pf-label i { color: #f56c6c; font-style: normal; margin-right: 3px; }
+
+.pf-input,
+.pf-select,
+.pf-textarea {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 11px;
+  box-sizing: border-box;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 13px;
+  color: #303133;
+  outline: none;
+  transition: border-color 0.18s;
+}
+.pf-input:focus,
+.pf-textarea:focus { border-color: #1e6df0; }
+.pf-input[readonly] { background: #f5f7fa; color: #606266; }
+.pf-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 32px 0 11px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%2390999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center;
+  cursor: pointer;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.pf-select:hover { border-color: #b4d0ff; }
+.pf-select:focus {
+  border-color: #1e6df0;
+  box-shadow: 0 0 0 2px rgba(30, 109, 240, 0.12);
+}
+.pf-select:disabled { background-color: #f5f7fa; color: #909399; cursor: not-allowed; }
+.pf-select option { color: #303133; }
+.pf-select option[value=""] { color: #909399; }
+.pf-textarea { height: 92px; padding: 8px 11px; resize: vertical; line-height: 1.5; }
+
+.pf-radio-group,
+.pf-inline { flex: 1; display: flex; align-items: center; gap: 16px; min-width: 0; }
+.pf-radio { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: #606266; cursor: pointer; }
+.pf-radio input { accent-color: #1e6df0; cursor: pointer; }
+.pf-inline .pf-select { flex: 1; }
+.pf-pick { cursor: pointer; }
+
+.pf-address { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pf-address .pf-province,
+.pf-address .pf-city,
+.pf-address .pf-district { flex: none; width: 120px; }
+.pf-address-detail { flex: 1; }
+.pf-locate {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  background: #fff;
+  color: #1e6df0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pf-locate:hover { border-color: #1e6df0; background: #f5f9ff; }
+
+.pf-cond[hidden] { display: none !important; }
+
+.pf-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 24px;
+  margin-top: 26px;
+  border-top: 1px solid #ebeef5;
+}
+.pf-footer .btn { min-width: 96px; height: 36px; }
+
+/* 单位选择弹窗 */
+.pf-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pf-modal[hidden] { display: none; }
+.pf-modal-dialog {
+  width: 620px;
+  max-width: calc(100vw - 32px);
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+.pf-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #ebeef5;
+}
+.pf-modal-header h3 { margin: 0; font-size: 16px; font-weight: 600; color: #303133; }
+.pf-modal-close {
+  border: none;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  color: #909399;
+  cursor: pointer;
+}
+.pf-modal-close:hover { color: #303133; }
+.pf-modal-body { padding: 18px 20px 22px; }
+.pf-modal-body .pf-input { width: 100%; }
+.pf-modal-list { list-style: none; margin: 14px 0 0; padding: 0; max-height: 300px; overflow-y: auto; }
+.pf-modal-list li {
+  padding: 12px 10px;
+  border-bottom: 1px solid #f0f2f5;
+  cursor: pointer;
+  font-size: 13px;
+  color: #303133;
+}
+.pf-modal-list li:hover { background: #f5f9ff; color: #1e6df0; }
+.pf-modal-list .empty { color: #909399; cursor: default; text-align: center; }
+
+/* 组织树（复用部门与人员管理） */
+.pf-dept-pick { cursor: pointer; }
+.dept-tree {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 8px 10px;
+  max-height: 380px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-size: 13px;
+  border: 1px solid #ebeef5;
+  border-radius: 4px;
+}
+.dept-tree .tree-node { position: relative; }
+.dept-tree .tree-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding-right: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  color: #5a6478;
+  border-radius: 4px;
+  user-select: none;
+}
+.dept-tree .tree-row:hover { background: #fafbff; }
+.dept-tree .tree-row.active { background: #ecf2ff; color: #1e6df0; }
+.dept-tree .tree-row.tree-disabled { opacity: 0.5; }
+.dept-tree .tree-row.tree-disabled .tree-name { text-decoration: line-through; }
+.dept-tree .tree-row.active .tree-name { color: #1e6df0; font-weight: 600; }
+.tree-toggle {
+  flex: none; width: 15px; height: 15px; line-height: 13px; text-align: center;
+  border: 1px solid #c8cdd6; background: #fff; color: #5a6478; font-size: 12px; cursor: pointer; padding: 0;
+}
+.tree-toggle:hover { border-color: #1e6df0; color: #1e6df0; }
+.tree-toggle-placeholder { flex: none; width: 15px; height: 15px; }
+.tree-check { flex: none; width: 14px; height: 14px; margin: 0; accent-color: #1e6df0; cursor: pointer; }
+.tree-radio { flex: none; width: 12px; height: 12px; border: 1px solid #c0c4cc; border-radius: 50%; background: #fff; position: relative; }
+.tree-row.active .tree-radio { border-color: #1e6df0; }
+.tree-row.active .tree-radio::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: #1e6df0; }
+.tree-folder, .tree-file { flex: none; width: 15px; height: 15px; color: #e8a33d; }
+.tree-file { color: #909399; }
+.tree-name { flex: 1; min-width: 0; padding: 0 2px; overflow: hidden; text-overflow: ellipsis; }
+.tree-tag { flex: none; font-size: 10px; line-height: 14px; padding: 0 4px; border-radius: 3px; color: #909399; background: #f0f2f5; }
+.tree-row.active .tree-tag { color: #1e6df0; background: #d9e8ff; }
+.tree-children { list-style: none; margin: 0 0 0 6px; padding: 0 0 0 10px; border-left: 1px dashed #c8cdd6; }
+.tree-children[hidden] { display: none; }
+.pf-modal-footer {
+  display: flex; justify-content: flex-end; gap: 10px;
+  padding: 12px 20px; border-top: 1px solid #ebeef5;
+}
+.pf-modal-footer .btn { min-width: 84px; }
+
+/* ========== 项目列表：横向滚动 ========== */
+.project-table-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.project-table-scroll .project-table {
+  table-layout: fixed;
+  min-width: 2520px;
+}
+.project-table-scroll .data-table thead th,
+.project-table-scroll .data-table tbody td {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1000px) {
+  .pf-grid { grid-template-columns: 1fr; }
+  .pf-label { width: 160px; }
+  .pf-field.pf-full { grid-column: auto; }
 }

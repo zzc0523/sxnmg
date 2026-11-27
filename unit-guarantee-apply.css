@@ -1,0 +1,149 @@
+/* ========== 电子保函申请页 ========== */
+.apply-form-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+  padding: 30px 36px 42px;
+}
+
+/* 步骤条 */
+.apply-steps {
+  display: flex;
+  align-items: center;
+  padding: 0 6px 24px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #ebeef5;
+}
+.apply-step {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #909399;
+  font-size: 14px;
+}
+.apply-step::after {
+  content: "";
+  position: absolute;
+  left: 118px;
+  right: 14px;
+  top: 13px;
+  height: 1px;
+  background: #dcdfe6;
+}
+.apply-step:last-child::after { display: none; }
+.apply-step .step-num {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid #dcdfe6;
+  color: #909399;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 1;
+}
+.apply-step.active { color: #1e6df0; font-weight: 600; }
+.apply-step.active .step-num {
+  background: #1e6df0;
+  border-color: #1e6df0;
+  color: #fff;
+  box-shadow: 0 0 0 4px #eaf2ff;
+}
+
+/* 表单区块 */
+.form-section {
+  padding: 24px 0 12px;
+  border-bottom: 1px solid #f0f2f5;
+}
+.form-section:last-of-type { border-bottom: none; }
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #303133;
+  margin: 0 0 20px;
+}
+
+/* 计数输入 */
+.input-count { position: relative; flex: 1; min-width: 0; }
+.input-count .form-control { padding-right: 46px; }
+.count-tip {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #c0c4cc;
+}
+
+/* 附件材料 */
+.attach-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 28px;
+  max-width: 1080px;
+}
+.attach-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.attach-field > label {
+  flex: none;
+  width: 180px;
+  text-align: right;
+  font-size: 13px;
+  color: #303133;
+  white-space: nowrap;
+}
+.upload-mini {
+  height: 38px;
+  min-width: 120px;
+  padding: 0 12px;
+  border: 1px dashed #dcdfe6;
+  border-radius: 4px;
+  background: #fff;
+  color: #909399;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s;
+}
+.upload-mini:hover { border-color: #1e6df0; color: #1e6df0; }
+.upload-mini[data-upload]::before {
+  content: "↑";
+  font-size: 16px;
+  line-height: 1;
+}
+.upload-mini[data-done] {
+  border-style: solid;
+  border-color: #ebeef5;
+  color: #1e6df0;
+  cursor: default;
+}
+.upload-mini .del,
+.upload-mini .dl {
+  color: #909399;
+  font-size: 12px;
+}
+.upload-mini .del:hover { color: #f56c6c; }
+.upload-mini .dl:hover { color: #1e6df0; }
+
+/* 确认投保按钮 */
+.form-actions-center { justify-content: center; border-top: none; padding-top: 24px; }
+.form-actions-center .btn-solid { min-width: 120px; height: 38px; }
+
+@media (max-width: 900px) {
+  .project-grid,
+  .attach-grid { grid-template-columns: 1fr; }
+  .apply-step::after { display: none; }
+}

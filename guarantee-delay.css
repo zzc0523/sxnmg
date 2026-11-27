@@ -1,0 +1,70 @@
+/* ========== 延期管理页 ========== */
+.delay-table .th-check,
+.delay-table .td-check {
+  padding-left: 18px;
+  padding-right: 0;
+}
+.delay-table .col-ellipsis {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.delay-table .col-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+.delay-table .btn-view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 14px;
+  background: #1e6df0;
+  color: #fff;
+  font-size: 13px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.18s;
+  user-select: none;
+}
+.delay-table .btn-view:hover { background: #4f8cff; }
+.delay-table .btn-view:active { background: #1456c4; }
+.delay-table .act-link {
+  color: #1e6df0;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.delay-table .act-link:hover { text-decoration: underline; }
+
+.btn-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  background: #f5f5f5;
+  color: #606266;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn-expand:hover { border-color: #1e6df0; color: #1e6df0; background: #f5f8ff; }
+.btn-expand svg { transition: transform 0.2s; }
+.btn-expand:not(.open) svg { transform: rotate(180deg); }
+
+.filter-advanced {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed #f0f2f5;
+}
+.filter-advanced[hidden] { display: none; }

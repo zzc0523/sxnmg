@@ -1,0 +1,38 @@
+/* ========== 保证金核定页 ========== */
+.deposit-table .th-check,
+.deposit-table .td-check {
+  padding-left: 18px;
+  padding-right: 0;
+}
+.deposit-table .col-ellipsis {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.deposit-table .col-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+.deposit-table .btn-view,
+.deposit-table .btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 12px;
+  background: #1e6df0;
+  color: #fff;
+  font-size: 13px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.18s;
+  user-select: none;
+}
+.deposit-table .btn-view:hover,
+.deposit-table .btn-link:hover { background: #4f8cff; }
+.deposit-table .btn-view:active,
+.deposit-table .btn-link:active { background: #1456c4; }

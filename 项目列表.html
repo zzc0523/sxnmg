@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>项目列表 - 农民工工资电子保函服务平台</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body class="admin-body-page">
+  <div class="admin-layout">
+    <!-- 顶部条 -->
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div class="header-logo">农民工工资电子保函服务平台</div>
+        <div class="header-user" id="header-user">
+          <span class="user-avatar">超</span>
+          <span class="user-name">超管</span>
+          <svg class="user-caret" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+            <path fill="currentColor" d="M7 10l5 5 5-5z"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-wrap">
+      <!-- 左侧监管菜单 -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">监管菜单</span>
+          <span class="sidebar-collapse-caret" id="caret-toggle" title="折叠菜单">▲</span>
+        </div>
+        <ul class="sidebar-menu">
+          <li class="menu-item has-sub open" data-key="oversight">
+            <span>监管菜单</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-1" data-key="unit">施工单位管理</li>
+          <li class="menu-item level-1" data-key="org">金融机构管理</li>
+          <li class="menu-item level-1" data-key="product">金融产品管理</li>
+          <li class="menu-item level-1 active" data-key="project">项目管理</li>
+          <li class="menu-item level-1 has-sub open" data-key="guarantee">
+            <span>保函管理</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-2" data-key="deposit-assess">保证金核定</li>
+          <li class="menu-item level-2" data-key="guarantee-order">保函订单管理</li>
+          <li class="menu-item level-2" data-key="guarantee-expire">到期提醒</li>
+          <li class="menu-item level-2" data-key="guarantee-delay">延期管理</li>
+          <li class="menu-item level-2" data-key="guarantee-claim">理赔管理</li>
+          <li class="menu-item level-1" data-key="stat">数据统计</li>
+          <li class="menu-item has-sub open" data-key="ops">
+            <span>运营管理</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-1 has-sub open" data-key="portal">
+            <span>门户管理</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-2" data-key="carousel">轮播图管理</li>
+          <li class="menu-item level-2" data-key="publish">发布内容管理</li>
+          <li class="menu-item level-2" data-key="verify">保函验真</li>
+          <li class="menu-item level-1 has-sub open" data-key="system">
+            <span>系统管理</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-2" data-key="log">操作日志</li>
+          <li class="menu-item level-2" data-key="role">角色管理</li>
+          <li class="menu-item level-2" data-key="dept-user">部门与人员管理</li>
+        </ul>
+        <button class="sidebar-collapse-btn" id="collapse-btn" title="折叠侧边栏">‹</button>
+      </aside>
+
+      <!-- 右侧内容 -->
+      <div class="admin-content">
+        <!-- 面包屑 -->
+        <div class="breadcrumb-bar">
+          <span class="crumb">监管菜单</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb current">项目管理</span>
+        </div>
+
+        <main class="admin-main">
+          <!-- 筛选条件 -->
+          <div class="panel admin-panel">
+            <form class="filter-form" id="filter-form" onsubmit="return false;">
+              <div class="filter-item">
+                <label class="filter-label">工程项目名称</label>
+                <input type="text" class="filter-input" id="f-name" placeholder="请输入" />
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">项目编号</label>
+                <input type="text" class="filter-input" id="f-code" placeholder="请输入" />
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">标段名称</label>
+                <input type="text" class="filter-input" id="f-section-name" placeholder="请输入" />
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">标段编号</label>
+                <input type="text" class="filter-input" id="f-section-code" placeholder="请输入" />
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">招标人名称</label>
+                <input type="text" class="filter-input" id="f-tender" placeholder="请输入" />
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">施工合同编号</label>
+                <input type="text" class="filter-input" id="f-contract-code" placeholder="请输入" />
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">项目分类</label>
+                <div class="filter-select">
+                  <select id="f-category">
+                    <option value="">请选择</option>
+                    <option>住建</option><option>交通</option><option>水利</option><option>水电</option>
+                    <option>国土（自然资源）</option><option>教育</option><option>财政</option><option>经信</option>
+                    <option>通信</option><option>烟草</option><option>安监</option><option>旅游</option>
+                    <option>电力</option><option>农业（农村）</option><option>公路</option><option>房管局</option>
+                    <option>城投</option><option>港航局</option><option>高标办</option><option>发改</option>
+                    <option>公安</option><option>铁路</option><option>科技城</option><option>易迁办</option>
+                    <option>农业农村</option><option>自然资源</option><option>公交</option><option>水务</option><option>其他</option>
+                  </select>
+                  <i class="caret"></i>
+                </div>
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">施工许可证号</label>
+                <input type="text" class="filter-input" id="f-license" placeholder="请输入" />
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">监管行业部门</label>
+                <div class="filter-select">
+                  <select id="f-dept">
+                    <option value="">请选择</option>
+                    <option>延安市住建局</option>
+                    <option>西安市住建局</option>
+                    <option>延安市交通局</option>
+                    <option>延安市水利局</option>
+                  </select>
+                  <i class="caret"></i>
+                </div>
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">项目状态</label>
+                <div class="filter-select">
+                  <select id="f-status">
+                    <option value="">请选择</option>
+                    <option>施工</option><option>完工</option><option>未开工</option><option>停工</option>
+                  </select>
+                  <i class="caret"></i>
+                </div>
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">施工(总承包)单位</label>
+                <input type="text" class="filter-input" id="f-construct" placeholder="请输入" />
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">计划开工日期</label>
+                <input type="date" class="filter-input" id="f-plan-start" />
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">计划完工日期</label>
+                <input type="date" class="filter-input" id="f-plan-end" />
+              </div>
+              <div class="filter-actions">
+                <button type="button" class="btn btn-primary" id="btn-search">
+                  <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                    <path fill="currentColor" d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>
+                  </svg>
+                  查询
+                </button>
+                <button type="button" class="btn btn-warning" id="btn-reset">重置</button>
+                <button class="icon-btn" id="btn-col-settings" title="列设置">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.4-1-2 3.4L4.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 操作栏 -->
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <button class="btn btn-import" id="btn-add">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                  <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                </svg>
+                新增
+              </button>
+            </div>
+            <div class="toolbar-right">
+              <button class="icon-btn" id="btn-col-settings-2" title="列设置">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.4-1-2 3.4L4.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- 数据表格 -->
+          <div class="panel">
+            <div class="project-table-scroll">
+            <table class="data-table project-table" id="data-table">
+              <thead>
+                <tr>
+                  <th class="th-check" style="width:44px;"><label class="th-check-box"><input type="checkbox" id="check-all" /><span class="th-check-mark"></span></label></th>
+                  <th class="th-sort" data-sort="name" style="width:200px;">工程项目名称 <i class="sort-icon"></i></th>
+                  <th style="width:140px;">项目编号</th>
+                  <th style="width:160px;">标段名称</th>
+                  <th style="width:140px;">标段编号</th>
+                  <th style="width:160px;">招标人名称</th>
+                  <th style="width:130px;">监管行业部门</th>
+                  <th style="width:180px;">建设地址</th>
+                  <th style="width:110px;">项目分类</th>
+                  <th style="width:100px;">合同工期(天)</th>
+                  <th style="width:120px;">计划开工日期</th>
+                  <th style="width:120px;">计划完工日期</th>
+                  <th style="width:90px;">项目状态</th>
+                  <th class="th-sort" data-sort="price" style="width:120px;">施工合同额（元） <i class="sort-icon"></i></th>
+                  <th style="width:150px;">施工合同编号</th>
+                  <th style="width:180px;">施工(总承包)单位</th>
+                  <th style="width:160px;">创建时间</th>
+                  <th style="width:150px;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="project-tbody"></tbody>
+            </table>
+            </div>
+            <div class="pager" id="project-pager">
+              <span class="pager-info">共 <em id="total-count">32</em> 条</span>
+              <span class="pager-size">10条/页 <i class="caret"></i></span>
+              <button class="pg-btn prev" id="pg-prev" disabled>‹</button>
+              <span class="pg-nums" id="pg-nums"></span>
+              <button class="pg-btn next" id="pg-next">›</button>
+              <span class="pager-info">前往 <input type="text" id="pg-jump" value="1" /> 页</span>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- 项目详情弹窗 -->
+  <div class="pf-modal" id="detail-modal" hidden>
+    <div class="pf-modal-dialog detail-dialog">
+      <div class="pf-modal-header">
+        <h3 id="detail-title">项目详情</h3>
+        <button type="button" class="pf-modal-close" id="detail-close">×</button>
+      </div>
+      <div class="pf-modal-body">
+        <table class="data-table detail-table">
+          <tbody id="detail-tbody"></tbody>
+        </table>
+      </div>
+      <div class="pf-modal-footer">
+        <button type="button" class="btn btn-warning" id="detail-close-btn">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="sidebar.js"></script>
+  <script src="project-list.js"></script>
+</body>
+</html>

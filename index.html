@@ -3,224 +3,375 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>农民工工资电子保函服务平台</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>原型索引 - 农民工工资电子保函服务平台</title>
+  <style>
+    :root {
+      --brand: #3b7cff;
+      --brand-d: #2f63d6;
+      --side: #1e293b;
+      --txt: #1f2329;
+      --sub: #8a93a5;
+      --bd: #e8ecf3;
+      --bg: #f2f4f8;
+      --line: #eef1f6;
+      --focus: rgba(43, 92, 230, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--txt);
+      background: var(--bg);
+    }
+
+    .idx-header {
+      height: 54px;
+      background: var(--side);
+      color: #fff;
+    }
+    .idx-header-inner {
+      max-width: 1120px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .idx-brand {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .idx-badge {
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 4px;
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .idx-main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+    .idx-hero {
+      background: #fff;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(20, 30, 60, 0.05);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .idx-hero h1 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--txt);
+    }
+    .idx-hero p {
+      margin: 0 0 18px;
+      color: var(--sub);
+    }
+    .idx-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .idx-search input {
+      width: 320px;
+      max-width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--bd);
+      border-radius: 4px;
+      background: #fff;
+      font-size: 13px;
+      color: var(--txt);
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .idx-search input::placeholder { color: var(--sub); }
+    .idx-search input:hover { border-color: #b4d0ff; }
+    .idx-search input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 2px var(--focus);
+    }
+    .idx-count { color: var(--sub); font-size: 12px; }
+
+    .idx-group { margin-bottom: 24px; }
+    .idx-group > h2 {
+      margin: 0 0 12px;
+      padding-left: 8px;
+      border-left: 3px solid var(--brand);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 20px;
+      color: var(--txt);
+    }
+    .idx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .idx-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(20, 30, 60, 0.05);
+      color: var(--txt);
+      text-decoration: none;
+      transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+    }
+    .idx-card:hover {
+      border-color: var(--brand);
+      box-shadow: 0 6px 18px rgba(30, 50, 110, 0.08);
+      transform: translateY(-1px);
+    }
+    .idx-card:active { transform: translateY(0); }
+    .idx-mark {
+      flex: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .mark-portal { background: #eaf1ff; color: #2b5ce6; }
+    .mark-regulatory { background: #e9f6ef; color: #2fa96b; }
+    .mark-guarantee { background: #fff3e0; color: #e8830c; }
+    .mark-system { background: var(--line); color: var(--sub); }
+    .idx-card-body { flex: 1; min-width: 0; }
+    .idx-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .idx-card-desc {
+      font-size: 12px;
+      color: var(--sub);
+      word-break: break-all;
+    }
+    .idx-card-file {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--sub);
+    }
+    .idx-empty {
+      padding: 48px 16px;
+      text-align: center;
+      color: var(--sub);
+      background: #fff;
+      border: 1px dashed var(--bd);
+      border-radius: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .idx-main { padding: 16px 12px 32px; }
+      .idx-hero { padding: 18px; }
+      .idx-grid { grid-template-columns: 1fr; }
+      .idx-search input { width: 100%; }
+      .idx-search { flex-direction: column; align-items: stretch; }
+    }
+  </style>
 </head>
 <body>
-  <!-- 顶部导航栏 -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="logo">
-        <span class="logo-text">农民工工资电子保函服务平台</span>
-      </div>
-
-      <nav class="nav">
-        <div class="user-menu">
-          <span class="user-pin">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-              <path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
-            </svg>
-          </span>
-          <span>农民工工资</span>
-          <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
-            <path fill="currentColor" d="M7 10l5 5 5-5z"/>
-          </svg>
-        </div>
-        <ul class="nav-list">
-          <li class="active"><a href="#">首页</a></li>
-          <li><a href="#">保函产品</a></li>
-          <li><a href="#">保函验真</a></li>
-          <li><a href="#">保证金申报</a></li>
-          <li><a href="#">保函申请</a></li>
-          <li><a href="#">政策法规</a></li>
-          <li><a href="#">帮助中心</a></li>
-        </ul>
-      </nav>
+  <header class="idx-header">
+    <div class="idx-header-inner">
+      <span class="idx-brand">农民工工资电子保函服务平台</span>
+      <span class="idx-badge">原型索引</span>
     </div>
   </header>
 
-  <!-- Hero 主视觉区 -->
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <h1 class="hero-title">让农民工安"薪"，保函守护血汗钱</h1>
-        <h2 class="hero-subtitle">政府强制+金融保障双保险</h2>
-        <p class="hero-desc">
-          农民工工资保函是施工单位向金融机构申请开立的担保凭证。<br/>
-          当企业拖欠工资时，由金融机构直接向农民工支付工资，保障<br/>
-          农民工按时足额获得劳动报酬，是响应国家根治欠薪政策的金<br/>
-          融利器。
-        </p>
-        <div class="hero-pager"><span class="dot active"></span><span class="dot"></span></div>
+  <main class="idx-main">
+    <section class="idx-hero">
+      <h1>原型页面索引</h1>
+      <p>共 14 个页面，覆盖门户/施工单位端与管理端各业务模块。点击卡片可直接打开对应原型。</p>
+      <div class="idx-search">
+        <input type="search" id="page-search" placeholder="搜索页面名称、模块或文件名" />
+        <span class="idx-count" id="page-count">显示 14 / 14 个页面</span>
       </div>
-      <div class="hero-visual">
-        <img src="assets/hero-illustration.png" alt="农民工保函守护" />
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 主体内容区 -->
-  <main class="main">
-    <!-- 保函产品 -->
-    <section class="section">
-      <div class="section-header">
-        <h3 class="section-title">保函产品-电子保函</h3>
-      </div>
-      <div class="region-bar" id="region-bar">
-        <div class="region-title">
-          <span class="region-pin">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-              <path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
-            </svg>
+    <section class="idx-group">
+      <h2>门户与施工单位端</h2>
+      <div class="idx-grid">
+        <a class="idx-card" href="首页.html" data-name="首页 门户 平台入口 首页.html">
+          <span class="idx-mark mark-portal">门</span>
+          <span class="idx-card-body">
+            <span class="idx-card-title">首页</span>
+            <span class="idx-card-desc">平台门户首页与业务导航入口</span>
+            <span class="idx-card-file">首页.html</span>
           </span>
-          选择地区
-        </div>
-        <div class="region-tags" id="region-tags">
-          <span class="region-tag active" data-city="">全省</span>
-          <span class="region-tag" data-city="西安">西安市</span>
-          <span class="region-tag" data-city="铜川">铜川市</span>
-          <span class="region-tag" data-city="宝鸡">宝鸡市</span>
-          <span class="region-tag" data-city="咸阳">咸阳市</span>
-          <span class="region-tag" data-city="渭南">渭南市</span>
-          <span class="region-tag" data-city="延安">延安市</span>
-          <span class="region-tag" data-city="汉中">汉中市</span>
-          <span class="region-tag" data-city="榆林">榆林市</span>
-          <span class="region-tag" data-city="安康">安康市</span>
-          <span class="region-tag" data-city="商洛">商洛市</span>
-          <span class="region-tag" data-city="杨凌">杨凌示范区</span>
-        </div>
-      </div>
-      <div class="product-list">
-        <div class="product-card card-bank" data-city="全国">
-          <div class="product-tag">银行保函</div>
-          <div class="product-info">
-            <div class="product-logo">
-              <span class="bank-xw">XW</span>
-              <div class="bank-text">
-                <div class="bank-name">新网银行</div>
-                <div class="bank-sub">四川新网银行股份有限公司</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card card-insurance" data-city="全国">
-          <div class="product-tag">保险保函</div>
-          <div class="product-info">
-            <div class="product-logo">
-              <span class="ins-logo">
-                <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#1e6df0" d="M12 2L4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg>
-              </span>
-              <div class="bank-text">
-                <div class="bank-name">中国大地保险</div>
-                <div class="bank-sub">中国大地财产保险股份有限公司</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card card-guarantee" data-city="西安,铜川,宝鸡,咸阳,渭南,延安,汉中,榆林,安康,商洛,杨凌">
-          <div class="product-tag">担保保函</div>
-          <div class="product-info">
-            <div class="product-logo">
-              <span class="gua-logo">
-                <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#ff7a00" d="M12 2L4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg>
-              </span>
-              <div class="bank-text">
-                <div class="bank-name">黄河鼎信</div>
-                <div class="bank-sub">陕西某地鼎信担保有限公司</div>
-              </div>
-            </div>
-          </div>
-        </div>
+        </a>
+        <a class="idx-card" href="施工单位端.html" data-name="施工单位端 工作台 施工单位端.html">
+          <span class="idx-mark mark-portal">施</span>
+          <span class="idx-card-body">
+            <span class="idx-card-title">施工单位端</span>
+            <span class="idx-card-desc">施工单位工作台与业务办理入口</span>
+            <span class="idx-card-file">施工单位端.html</span>
+          </span>
+        </a>
+        <a class="idx-card" href="保函申请.html" data-name="保函申请 产品列表 机构筛选 保函申请.html">
+          <span class="idx-mark mark-portal">申</span>
+          <span class="idx-card-body">
+            <span class="idx-card-title">保函申请</span>
+            <span class="idx-card-desc">保函产品列表、地区与机构筛选</span>
+            <span class="idx-card-file">保函申请.html</span>
+          </span>
+        </a>
+        <a class="idx-card" href="电子保函申请.html" data-name="电子保函申请 下单 资料填写 电子保函申请.html">
+          <span class="idx-mark mark-portal">电</span>
+          <span class="idx-card-body">
+            <span class="idx-card-title">电子保函申请</span>
+            <span class="idx-card-desc">电子保函产品下单与申请资料填写</span>
+            <span class="idx-card-file">电子保函申请.html</span>
+          </span>
+        </a>
       </div>
     </section>
 
-    <!-- 政策法规 -->
-    <section class="section">
-      <div class="section-header">
-        <h3 class="section-title">政策法规</h3>
-      </div>
-      <div class="panel">
-        <table class="policy-table">
-          <thead>
-            <tr>
-              <th style="width:60px;">序号</th>
-              <th>标题</th>
-            </tr>
-          </thead>
-          <tbody id="policy-tbody"></tbody>
-        </table>
-        <div class="pager" id="policy-pager">
-          <span class="pager-info">共 <em>1</em> 条</span>
-          <span class="pager-size">10条/页 <i class="caret"></i></span>
-          <button class="pg-btn prev" disabled>‹</button>
-          <button class="pg-num active">1</button>
-          <button class="pg-btn next" disabled>›</button>
-          <span class="pager-info">前往 <input type="text" value="1" /> 页</span>
-        </div>
+    <section class="idx-group">
+      <h2>管理端 · 监管菜单</h2>
+      <div class="idx-grid">
+        <a class="idx-card" href="金融产品管理.html" data-name="金融产品管理 监管菜单 金融产品管理.html">
+          <span class="idx-mark mark-regulatory">产</span>
+          <span class="idx-card-body">
+            <span class="idx-card-title">金融产品管理</span>
+            <span class="idx-card-desc">保函产品维护与机构产品配置</span>
+            <span class="idx-card-file">金融产品管理.html</span>
+          </span>
+        </a>
+        <a class="idx-card" href="项目列表.html" data-name="项目列表 项目管理 台账 项目列表.html">
+          <span class="idx-mark mark-regulatory">项</span>
+          <span class="idx-card-body">
+            <span class="idx-card-title">项目列表</span>
+            <span class="idx-card-desc">项目台账查询、排序与查看详情</span>
+            <span class="idx-card-file">项目列表.html</span>
+          </span>
+        </a>
+        <a class="idx-card" href="项目信息.html" data-name="项目信息 新增项目 编辑项目 项目信息.html">
+          <span class="idx-mark mark-regulatory">录</span>
+          <span class="idx-card-body">
+            <span class="idx-card-title">项目信息</span>
+            <span class="idx-card-desc">新增/编辑项目信息表单</span>
+            <span class="idx-card-file">项目信息.html</span>
+          </span>
+        </a>
       </div>
     </section>
 
-    <!-- 帮助中心 -->
-    <section class="section">
-      <div class="section-header">
-        <h3 class="section-title">帮助中心</h3>
-      </div>
-      <div class="panel">
-        <div class="tabs">
-          <div class="tab active" data-tab="faq">常见问题</div>
-          <div class="tab" data-tab="manual">操作手册</div>
-        </div>
-        <ul class="help-list" id="help-list"></ul>
-        <div class="pager" id="help-pager">
-          <span class="pager-info">共 <em>1</em> 条</span>
-          <span class="pager-size">10条/页 <i class="caret"></i></span>
-          <button class="pg-btn prev" disabled>‹</button>
-          <button class="pg-num active">1</button>
-          <button class="pg-btn next" disabled>›</button>
-          <span class="pager-info">前往 <input type="text" value="1" /> 页</span>
-        </div>
+    <section class="idx-group">
+      <h2>管理端 · 保函管理</h2>
+      <div class="idx-grid">
+        <a class="idx-card" href="保证金核定.html" data-name="保证金核定 保函管理 保证金核定.html">
+          <span class="idx-mark mark-guarantee">核</span>
+          <span class="idx-card-body">
+            <span class="idx-card-title">保证金核定</span>
+            <span class="idx-card-desc">保证金申报受理与核定流程</span>
+            <span class="idx-card-file">保证金核定.html</span>
+          </span>
+        </a>
+        <a class="idx-card" href="保函订单管理.html" data-name="保函订单管理 保函管理 订单 保函订单管理.html">
+          <span class="idx-mark mark-guarantee">单</span>
+          <span class="idx-card-body">
+            <span class="idx-card-title">保函订单管理</span>
+            <span class="idx-card-desc">保函订单查询、索赔与下载保函</span>
+            <span class="idx-card-file">保函订单管理.html</span>
+          </span>
+        </a>
+        <a class="idx-card" href="到期提醒.html" data-name="到期提醒 保函管理 30天 到期提醒.html">
+          <span class="idx-mark mark-guarantee">醒</span>
+          <span class="idx-card-body">
+            <span class="idx-card-title">到期提醒</span>
+            <span class="idx-card-desc">30 天内到期及已过期保函预警</span>
+            <span class="idx-card-file">到期提醒.html</span>
+          </span>
+        </a>
+        <a class="idx-card" href="延期管理.html" data-name="延期管理 保函管理 延期 延期管理.html">
+          <span class="idx-mark mark-guarantee">延</span>
+          <span class="idx-card-body">
+            <span class="idx-card-title">延期管理</span>
+            <span class="idx-card-desc">保函延期申请、审核与出函</span>
+            <span class="idx-card-file">延期管理.html</span>
+          </span>
+        </a>
+        <a class="idx-card" href="理赔管理.html" data-name="理赔管理 保函管理 理赔 理赔管理.html">
+          <span class="idx-mark mark-guarantee">赔</span>
+          <span class="idx-card-body">
+            <span class="idx-card-title">理赔管理</span>
+            <span class="idx-card-desc">保函理赔登记与流程处理</span>
+            <span class="idx-card-file">理赔管理.html</span>
+          </span>
+        </a>
       </div>
     </section>
+
+    <section class="idx-group">
+      <h2>管理端 · 统计与系统</h2>
+      <div class="idx-grid">
+        <a class="idx-card" href="数据统计.html" data-name="数据统计 统计 看板 数据统计.html">
+          <span class="idx-mark mark-system">数</span>
+          <span class="idx-card-body">
+            <span class="idx-card-title">数据统计</span>
+            <span class="idx-card-desc">业务数据统计与监管看板</span>
+            <span class="idx-card-file">数据统计.html</span>
+          </span>
+        </a>
+        <a class="idx-card" href="部门与人员管理.html" data-name="部门与人员管理 系统管理 组织 人员 部门与人员管理.html">
+          <span class="idx-mark mark-system">组</span>
+          <span class="idx-card-body">
+            <span class="idx-card-title">部门与人员管理</span>
+            <span class="idx-card-desc">组织架构、岗位与人员权限维护</span>
+            <span class="idx-card-file">部门与人员管理.html</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <div class="idx-empty" id="idx-empty" hidden>没有匹配的页面，请换个关键词试试。</div>
   </main>
 
-  <!-- 左下角悬浮客服按钮 -->
-  <div class="floating-btn" title="客服">
-    <span>作</span>
-  </div>
+  <script>
+    (function () {
+      var input = document.getElementById('page-search');
+      var count = document.getElementById('page-count');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.idx-card'));
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.idx-group'));
+      var empty = document.getElementById('idx-empty');
 
-  <!-- 右侧悬浮登录入口 -->
-  <aside class="floating-login" id="floating-login" aria-label="登录入口">
-    <div class="login-title">登录</div>
-    <ul class="login-list">
-      <li class="login-item" data-target="unit">
-        <span class="login-icon">
-          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-            <path fill="currentColor" d="M3 21h18v-2H3v2zM5 17h2v-7H5v7zm4 0h2V7H9v10zm4 0h2v-4h-2v4zm4 0h2V4h-2v13z"/>
-          </svg>
-        </span>
-        <span class="login-text">施工单位</span>
-      </li>
-      <li class="login-item" data-target="regulator">
-        <span class="login-icon">
-          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-            <path fill="currentColor" d="M21 2H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7l-2 3v1h8v-1l-2-3h7a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 14H3V4h18v12z"/>
-          </svg>
-        </span>
-        <span class="login-text">监管部门</span>
-      </li>
-      <li class="login-item" data-target="finance">
-        <span class="login-icon">
-          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-            <path fill="currentColor" d="M6 3v18h2v-7h6v7h2v-7h2v-2h-2v-2h2v-2h-2V7h2V5h-2V3h-2v2H8V3H6zm2 7V8h6v2H8z"/>
-          </svg>
-        </span>
-        <span class="login-text">金融机构</span>
-      </li>
-    </ul>
-  </aside>
+      function applySearch() {
+        var kw = (input.value || '').trim().toLowerCase();
+        var visible = 0;
+        cards.forEach(function (card) {
+          var matched = !kw || (card.dataset.name || '').toLowerCase().indexOf(kw) !== -1;
+          card.hidden = !matched;
+          if (matched) visible++;
+        });
+        groups.forEach(function (group) {
+          group.hidden = !Array.prototype.some.call(group.querySelectorAll('.idx-card'), function (card) {
+            return !card.hidden;
+          });
+        });
+        count.textContent = '显示 ' + visible + ' / ' + cards.length + ' 个页面';
+        empty.hidden = visible !== 0;
+      }
 
-  <script src="script.js"></script>
+      input.addEventListener('input', applySearch);
+    })();
+  </script>
 </body>
 </html>

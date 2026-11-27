@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>项目管理 - 农民工工资电子保函服务平台</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body class="admin-body-page">
+  <div class="admin-layout">
+    <!-- 顶部条 -->
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div class="header-logo">农民工工资电子保函服务平台</div>
+        <div class="header-user" id="header-user">
+          <span class="user-avatar">超</span>
+          <span class="user-name">超管</span>
+          <svg class="user-caret" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+            <path fill="currentColor" d="M7 10l5 5 5-5z"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-wrap">
+      <!-- 左侧监管菜单 -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">监管菜单</span>
+          <span class="sidebar-collapse-caret" id="caret-toggle" title="折叠菜单">▲</span>
+        </div>
+        <ul class="sidebar-menu">
+          <li class="menu-item has-sub open" data-key="oversight">
+            <span>监管菜单</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-1" data-key="unit">施工单位管理</li>
+          <li class="menu-item level-1" data-key="org">金融机构管理</li>
+          <li class="menu-item level-1" data-key="product">金融产品管理</li>
+          <li class="menu-item level-1 active" data-key="project">项目管理</li>
+          <li class="menu-item level-1 has-sub open" data-key="guarantee">
+            <span>保函管理</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-2" data-key="deposit-assess">保证金核定</li>
+          <li class="menu-item level-2" data-key="guarantee-order">保函订单管理</li>
+          <li class="menu-item level-2" data-key="guarantee-expire">到期提醒</li>
+          <li class="menu-item level-2" data-key="guarantee-delay">延期管理</li>
+          <li class="menu-item level-2" data-key="guarantee-claim">理赔管理</li>
+          <li class="menu-item level-1" data-key="stat">数据统计</li>
+          <li class="menu-item has-sub open" data-key="ops">
+            <span>运营管理</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-1 has-sub open" data-key="portal">
+            <span>门户管理</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-2" data-key="carousel">轮播图管理</li>
+          <li class="menu-item level-2" data-key="publish">发布内容管理</li>
+          <li class="menu-item level-2" data-key="verify">保函验真</li>
+          <li class="menu-item level-1 has-sub open" data-key="system">
+            <span>系统管理</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-2" data-key="log">操作日志</li>
+          <li class="menu-item level-2" data-key="role">角色管理</li>
+          <li class="menu-item level-2" data-key="dept-user">部门与人员管理</li>
+        </ul>
+        <button class="sidebar-collapse-btn" id="collapse-btn" title="折叠侧边栏">‹</button>
+      </aside>
+
+      <!-- 右侧内容 -->
+      <div class="admin-content">
+        <!-- 面包屑 -->
+        <div class="breadcrumb-bar">
+          <span class="crumb">监管菜单</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb current">项目管理</span>
+        </div>
+
+        <main class="admin-main">
+          <div class="panel admin-panel project-form-panel">
+            <div class="form-panel-header">
+              <h2 class="form-panel-title" id="form-title">项目信息</h2>
+              <span class="form-panel-desc">带 <em>*</em> 为必填项</span>
+              <a href="项目列表.html" class="pf-back">返回列表</a>
+            </div>
+
+            <form class="project-form" id="project-form" onsubmit="return false;">
+              <div class="pf-grid">
+                <!-- 工程项目名称 -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>工程项目名称</label>
+                  <input type="text" class="pf-input" placeholder="请输入" />
+                </div>
+
+                <!-- 项目编号 -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>项目编号</label>
+                  <input type="text" class="pf-input" placeholder="请输入" />
+                </div>
+
+                <!-- 项目分类 -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>项目分类</label>
+                  <select class="pf-select">
+                    <option value="">请选择</option>
+                    <option>住建</option><option>交通</option><option>水利</option><option>水电</option>
+                    <option>国土（自然资源）</option><option>教育</option><option>财政</option><option>经信</option>
+                    <option>通信</option><option>烟草</option><option>安监</option><option>旅游</option>
+                    <option>电力</option><option>农业（农村）</option><option>公路</option><option>房管局</option>
+                    <option>城投</option><option>港航局</option><option>高标办</option><option>发改</option>
+                    <option>公安</option><option>铁路</option><option>科技城</option><option>易迁办</option>
+                    <option>农业农村</option><option>自然资源</option><option>公交</option><option>水务</option><option>其他</option>
+                  </select>
+                </div>
+
+                <!-- 招标人名称 -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>招标人名称</label>
+                  <input type="text" class="pf-input" placeholder="请输入" />
+                </div>
+
+                <!-- 标段名称 -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>标段名称</label>
+                  <input type="text" class="pf-input" placeholder="请输入" />
+                </div>
+
+                <!-- 标段编号 -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>标段编号</label>
+                  <input type="text" class="pf-input" placeholder="请输入" />
+                </div>
+
+                <!-- 监管行业部门：点击选择组织树 -->
+                <div class="pf-field">
+                  <label class="pf-label" for="pf-reg-dept"><i>*</i>监管行业部门</label>
+                  <input type="text" class="pf-input pf-dept-pick" id="pf-reg-dept" readonly placeholder="点击选择监管行业部门" value="延安市住建局" />
+                </div>
+
+                <!-- 施工许可证号（必填） -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>施工许可证号</label>
+                  <input type="text" class="pf-input" placeholder="请输入" />
+                </div>
+
+                <!-- 施工许可证发证日期 -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>施工许可证发证日期</label>
+                  <input type="date" class="pf-input" />
+                </div>
+
+                <!-- 施工许可证许可有效期限 -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>施工许可证许可有效期限</label>
+                  <input type="date" class="pf-input" />
+                </div>
+
+                <!-- 建设地址 -->
+                <div class="pf-field pf-full">
+                  <label class="pf-label"><i>*</i>建设地址</label>
+                  <div class="pf-address">
+                    <select class="pf-select pf-province">
+                      <option value="">陕西省</option>
+                      <option>陕西省</option>
+                      <option>山西省</option>
+                      <option>河南省</option>
+                    </select>
+                    <select class="pf-select pf-city">
+                      <option value="">延安市</option>
+                      <option>延安市</option>
+                      <option>西安市</option>
+                      <option>宝鸡市</option>
+                      <option>咸阳市</option>
+                    </select>
+                    <select class="pf-select pf-district">
+                      <option value="">宝塔区</option>
+                      <option>宝塔区</option>
+                      <option>安塞区</option>
+                      <option>延长县</option>
+                    </select>
+                    <input type="text" class="pf-input pf-address-detail" placeholder="详细地址" />
+                    <button type="button" class="pf-locate" id="btn-locate" title="定位">
+                      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                        <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 施工合同编号 -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>施工合同编号</label>
+                  <input type="text" class="pf-input" placeholder="请输入" />
+                </div>
+
+                <!-- 施工合同额（元） -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>施工合同额（元）</label>
+                  <input type="number" class="pf-input" placeholder="请输入" />
+                </div>
+
+                <!-- 合同工期 -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>合同工期（天）</label>
+                  <input type="number" class="pf-input" placeholder="请输入" />
+                </div>
+
+                <!-- 计划开工日期 -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>计划开工日期</label>
+                  <input type="date" class="pf-input" />
+                </div>
+
+                <!-- 计划完工日期 -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>计划完工日期</label>
+                  <input type="date" class="pf-input" />
+                </div>
+
+                <!-- 项目状态 -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>项目状态</label>
+                  <select class="pf-select">
+                    <option value="">请选择</option>
+                    <option>施工</option><option>完工</option><option>未开工</option><option>停工</option>
+                  </select>
+                </div>
+
+                <!-- 施工总承包单位 -->
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>施工(总承包)单位</label>
+                  <input type="text" class="pf-input pf-pick" data-pick="construct" readonly placeholder="点击选择施工单位" />
+                </div>
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>施工(总承包)单位统一社会信用代码</label>
+                  <input type="text" class="pf-input" data-fill="construct-code" readonly />
+                </div>
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>施工(总承包)法定代表人</label>
+                  <input type="text" class="pf-input" data-fill="construct-legal" readonly />
+                </div>
+                <div class="pf-field">
+                  <label class="pf-label"><i>*</i>施工(总承包)法定代表人身份证号</label>
+                  <input type="text" class="pf-input" data-fill="construct-idcard" readonly />
+                </div>
+
+                <!-- 工程备注 -->
+                <div class="pf-field pf-full">
+                  <label class="pf-label">工程备注</label>
+                  <textarea class="pf-textarea" maxlength="4000" placeholder="少于4000字"></textarea>
+                </div>
+              </div>
+
+              <div class="pf-footer">
+                <button type="button" class="btn btn-warning" id="btn-form-reset">重置</button>
+                <button type="button" class="btn btn-primary" id="btn-form-save">保存草稿</button>
+                <button type="button" class="btn btn-primary" id="btn-form-submit">提交</button>
+              </div>
+            </form>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- 单位选择弹窗 -->
+  <div class="pf-modal" id="unit-modal" hidden>
+    <div class="pf-modal-dialog">
+      <div class="pf-modal-header">
+        <h3 id="modal-title">选择单位</h3>
+        <button type="button" class="pf-modal-close" id="modal-close">×</button>
+      </div>
+      <div class="pf-modal-body">
+        <input type="text" class="pf-input" id="modal-search" placeholder="请输入单位名称搜索" />
+        <ul class="pf-modal-list" id="modal-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 监管行业部门选择弹窗（复用部门与人员管理组织树） -->
+  <div class="pf-modal" id="dept-modal" hidden>
+    <div class="pf-modal-dialog">
+      <div class="pf-modal-header">
+        <h3>选择监管行业部门</h3>
+        <button type="button" class="pf-modal-close" id="dept-modal-close">×</button>
+      </div>
+      <div class="pf-modal-body">
+        <input type="text" class="pf-input" id="dept-modal-search" placeholder="输入部门名称搜索" />
+        <ul class="dept-tree" id="dept-tree"></ul>
+      </div>
+      <div class="pf-modal-footer">
+        <button type="button" class="btn btn-warning" id="dept-modal-cancel">取消</button>
+        <button type="button" class="btn btn-primary" id="dept-modal-confirm">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="departments.js"></script>
+  <script src="sidebar.js"></script>
+  <script src="project.js"></script>
+</body>
+</html>

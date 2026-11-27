@@ -1,0 +1,117 @@
+/* ========== 保函到期提醒页 ========== */
+.expire-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: #5a6478;
+}
+.expire-tip strong {
+  color: #303133;
+  font-size: 14px;
+  font-weight: 600;
+}
+.expire-tip em {
+  color: #e5484d;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.expire-table { min-width: 1540px; }
+.expire-table .col-ellipsis {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.expire-table .th-sort {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.18s;
+}
+.expire-table .th-sort:hover { color: #1e6df0; }
+.expire-table .sort-icon {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: 6px;
+  vertical-align: middle;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #c0c4cc;
+}
+.expire-table .th-sort.asc .sort-icon {
+  border-top-color: transparent;
+  border-bottom: 5px solid #1e6df0;
+  transform: translateY(-2px);
+}
+.expire-table .th-sort.desc .sort-icon { border-top-color: #1e6df0; }
+
+.days-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.days-tag.expired { background: #fdecec; color: #e5484d; }
+.days-tag.today { background: #fff3e0; color: #e8830c; }
+.days-tag.soon { background: #eaf1ff; color: #2b5ce6; }
+
+/* ========== 保函详情弹窗 ========== */
+.pf-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pf-modal[hidden] { display: none; }
+.pf-modal-dialog {
+  width: 620px;
+  max-width: calc(100vw - 32px);
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+.pf-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #ebeef5;
+}
+.pf-modal-header h3 { margin: 0; font-size: 16px; font-weight: 600; color: #303133; }
+.pf-modal-close {
+  border: none;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  color: #909399;
+  cursor: pointer;
+}
+.pf-modal-close:hover { color: #303133; }
+.pf-modal-body { padding: 18px 20px 22px; }
+.pf-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 20px;
+  border-top: 1px solid #ebeef5;
+}
+.pf-modal-footer .btn { min-width: 84px; }
+
+.pf-modal-dialog.detail-dialog { width: 760px; }
+.detail-dialog .pf-modal-body { padding: 0; max-height: 70vh; overflow-y: auto; }
+.detail-table { font-size: 13px; }
+.detail-table tbody th,
+.detail-table tbody td { padding: 10px 14px; border-bottom: 1px solid #ebeef5; }
+.detail-table tbody th { width: 180px; text-align: right; font-weight: 400; color: #909399; background: #fafbfc; }
+.detail-table tbody td { color: #303133; word-break: break-all; }
+.detail-table tbody tr:last-child th,
+.detail-table tbody tr:last-child td { border-bottom: none; }

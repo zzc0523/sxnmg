@@ -164,10 +164,15 @@ function handleAction(e) {
 
 /* ========== 侧边栏菜单 -> 页面映射 ========== */
 const menuPageMap = {
-  product: 'admin.html',
-  project: 'project.html',
-  stat: 'stats.html',
-  'dept-user': 'dept-user.html'
+  product: '金融产品管理.html',
+  project: '项目列表.html',
+  stat: '数据统计.html',
+  'dept-user': '部门与人员管理.html',
+  'deposit-assess': '保证金核定.html',
+  'guarantee-order': '保函订单管理.html',
+  'guarantee-expire': '到期提醒.html',
+  'guarantee-delay': '延期管理.html',
+  'guarantee-claim': '理赔管理.html'
 };
 /* 面包屑：key -> 完整路径 */
 const breadcrumbMap = {
@@ -176,6 +181,11 @@ const breadcrumbMap = {
   product: '监管菜单 / 金融产品管理',
   project: '监管菜单 / 项目管理',
   guarantee: '监管菜单 / 保函管理',
+  'deposit-assess': '监管菜单 / 保函管理 / 保证金核定',
+  'guarantee-order': '监管菜单 / 保函管理 / 保函订单管理',
+  'guarantee-expire': '监管菜单 / 保函管理 / 到期提醒',
+  'guarantee-delay': '监管菜单 / 保函管理 / 延期管理',
+  'guarantee-claim': '监管菜单 / 保函管理 / 理赔管理',
   stat: '监管菜单 / 数据统计',
   ops: '运营管理',
   portal: '运营管理 / 门户管理',
@@ -242,7 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
       item.classList.add('active');
       if (key && breadcrumbMap[key]) renderBreadcrumb(breadcrumbMap[key]);
       const target = menuPageMap[key];
-      if (target && !location.pathname.endsWith(target)) {
+      if (target && !decodeURIComponent(location.pathname).endsWith(target)) {
         window.location.href = target;
       }
     });

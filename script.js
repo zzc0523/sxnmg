@@ -80,6 +80,7 @@ const helpData = {
 /* ========== 渲染政策法规表格 ========== */
 function renderPolicyTable() {
   const tbody = document.getElementById('policy-tbody');
+  if (!tbody) return;
   tbody.innerHTML = policyData
     .map(
       (item, idx) => `
@@ -95,6 +96,7 @@ function renderPolicyTable() {
 /* ========== 渲染帮助中心列表 ========== */
 function renderHelpList(tab = 'faq') {
   const list = document.getElementById('help-list');
+  if (!list) return;
   const items = helpData[tab] || [];
   if (items.length === 0) {
     list.innerHTML = '<div class="help-empty">暂无数据</div>';
@@ -184,7 +186,7 @@ function bindFloatingLogin() {
   if (!panel) return;
   const targetMap = {
     unit: null,        // 施工单位：暂未对接页面
-    regulator: 'admin.html', // 监管部门 -> 金融产品管理
+    regulator: '金融产品管理.html', // 监管部门 -> 金融产品管理
     finance: null      // 金融机构：暂未对接页面
   };
   panel.querySelectorAll('.login-item').forEach((item) => {

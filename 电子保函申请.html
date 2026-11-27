@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>电子保函申请 - 陕西省农民工工资电子保函服务平台</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="unit.css" />
+  <link rel="stylesheet" href="unit-guarantee.css" />
+  <link rel="stylesheet" href="unit-guarantee-apply.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">陕西省农民工工资电子保函服务平台</div>
+      <nav class="top-nav">
+        <a href="施工单位端.html" class="top-link" data-tab="home">首页</a>
+        <a href="javascript:void(0)" class="top-link" data-tab="cert">施工单位认证</a>
+        <a href="javascript:void(0)" class="top-link" data-tab="deposit">保证金申报</a>
+        <a href="保函申请.html" class="top-link active" data-tab="filing">保函申请</a>
+        <a href="javascript:void(0)" class="top-link" data-tab="record">申请记录管理</a>
+      </nav>
+      <div class="user-area">
+        <span class="avatar">柱</span>
+        <span class="user-name">西安市XX建设公司</span>
+        <i class="caret"></i>
+      </div>
+    </div>
+  </header>
+
+  <main class="unit-main">
+    <section class="apply-form-card">
+      <!-- 步骤条 -->
+      <div class="apply-steps">
+        <div class="apply-step active">
+          <span class="step-num">1</span>
+          <span class="step-label">投保信息填写</span>
+        </div>
+        <div class="apply-step">
+          <span class="step-num">2</span>
+          <span class="step-label">投保审核</span>
+        </div>
+        <div class="apply-step">
+          <span class="step-num">3</span>
+          <span class="step-label">支付保费</span>
+        </div>
+        <div class="apply-step">
+          <span class="step-num">4</span>
+          <span class="step-label">下载保函</span>
+        </div>
+      </div>
+
+      <!-- 项目信息 -->
+      <section class="form-section">
+        <h3 class="section-title">项目信息</h3>
+        <div class="project-grid">
+          <div class="project-field">
+            <label><i class="req">*</i>项目名称：</label>
+            <div class="input-with-btn">
+              <input type="text" class="form-control" placeholder="请输入" />
+              <button type="button" class="btn-select">选择项目</button>
+            </div>
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>项目编号：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>标段名称：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>标段编号：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>项目详细地址：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>项目所在地：</label>
+            <select class="form-control">
+              <option value="">请选择</option>
+              <option>西安市</option>
+              <option>宝鸡市</option>
+              <option>咸阳市</option>
+              <option>汉中市</option>
+            </select>
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>项目分类：</label>
+            <select class="form-control">
+              <option value="">请选择</option>
+              <option>房屋建筑工程</option>
+              <option>市政基础设施工程</option>
+              <option>交通运输工程</option>
+              <option>水利水电工程</option>
+            </select>
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>招标人名称：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label>招标人联系人：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label>招标人联系电话：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>施工合同编号：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>施工合同额（元）：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>开竣工日期：</label>
+            <div class="date-range">
+              <input type="text" class="form-control icon-date" data-date placeholder="开始时间" readonly />
+              <span>至</span>
+              <input type="text" class="form-control icon-date" data-date placeholder="结束时间" readonly />
+            </div>
+          </div>
+          <div class="project-field">
+            <label>计划工期（天）：</label>
+            <input type="text" class="form-control readonly" placeholder="请输入" readonly />
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>施工合同签订日期：</label>
+            <input type="text" class="form-control icon-date" data-date placeholder="请选择施工合同签订日期" readonly />
+          </div>
+          <div class="project-field">
+            <label>施工许可证批复日期：</label>
+            <input type="text" class="form-control icon-date" data-date placeholder="请选择施工许可证批复日期" readonly />
+          </div>
+        </div>
+      </section>
+
+      <!-- 投保人信息 -->
+      <section class="form-section">
+        <h3 class="section-title">投保人信息</h3>
+        <div class="project-grid">
+          <div class="project-field">
+            <label>投保人名称：</label>
+            <input type="text" class="form-control readonly" value="西安市XX建设公司" readonly />
+          </div>
+          <div class="project-field">
+            <label>投保人统一社会信用代码：</label>
+            <input type="text" class="form-control readonly" value="91610100MA6X8XX2XK" readonly />
+          </div>
+          <div class="project-field">
+            <label>投保人法定代表人姓名：</label>
+            <input type="text" class="form-control readonly" value="张建国" readonly />
+          </div>
+          <div class="project-field">
+            <label>投保人法定代表人身份证号码：</label>
+            <input type="text" class="form-control readonly" value="110102197810272321" readonly />
+          </div>
+          <div class="project-field">
+            <label>投保人联系地址：</label>
+            <input type="text" class="form-control readonly" value="陕西省西安市雁塔区科技路88号" readonly />
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>经办人姓名：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>经办人联系电话：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>施工资质等级：</label>
+            <select class="form-control">
+              <option value="">请选择</option>
+              <option>特级</option>
+              <option>一级</option>
+              <option>二级</option>
+              <option>三级</option>
+            </select>
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>资质类型名称：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label>银行账号：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label>开户行：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 投保信息 -->
+      <section class="form-section">
+        <h3 class="section-title">投保信息</h3>
+        <div class="project-grid">
+          <div class="project-field">
+            <label><i class="req">*</i>保证金缴纳比例（%）：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>保证金金额（元）：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>保函期限起止日期：</label>
+            <div class="date-range">
+              <input type="text" class="form-control icon-date" data-date placeholder="开始时间" readonly />
+              <span>至</span>
+              <input type="text" class="form-control icon-date" data-date placeholder="结束时间" readonly />
+            </div>
+          </div>
+          <div class="project-field">
+            <label>保函期限（天）：</label>
+            <input type="text" class="form-control readonly" placeholder="请输入" readonly />
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>担保金额（元）：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label><i class="req">*</i>受益人名称：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label>受益人统一社会信用代码：</label>
+            <div class="input-count">
+              <input type="text" class="form-control" placeholder="请输入" maxlength="18" data-count />
+              <span class="count-tip">0/18</span>
+            </div>
+          </div>
+          <div class="project-field">
+            <label>受益人联系地址：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+          <div class="project-field">
+            <label>受益人联系电话：</label>
+            <input type="text" class="form-control" placeholder="请输入" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 附件材料 -->
+      <section class="form-section">
+        <h3 class="section-title">附件材料</h3>
+        <div class="attach-grid">
+          <div class="attach-field"><label><i class="req">*</i>营业执照：</label><div class="upload-mini" data-done="营业执照.png"></div></div>
+          <div class="attach-field"><label><i class="req">*</i>安全生产许可证：</label><div class="upload-mini" data-upload></div></div>
+          <div class="attach-field"><label>施工许可证：</label><div class="upload-mini" data-upload></div></div>
+          <div class="attach-field"><label><i class="req">*</i>法定代表人身份证：</label><div class="upload-mini" data-done="身份证正面.jpg"></div><div class="upload-mini" data-done="身份证反面.jpg"></div></div>
+          <div class="attach-field"><label>经办人身份证：</label><div class="upload-mini" data-upload>人像面</div><div class="upload-mini" data-upload>国徽面</div></div>
+          <div class="attach-field"><label>经办人授权委托材料：</label><div class="upload-mini" data-upload></div></div>
+          <div class="attach-field"><label><i class="req">*</i>开户许可证：</label><div class="upload-mini" data-upload></div></div>
+          <div class="attach-field"><label><i class="req">*</i>资质等级证书：</label><div class="upload-mini" data-upload></div></div>
+          <div class="attach-field"><label><i class="req">*</i>保证金缴纳比例证明材料：</label><div class="upload-mini" data-upload></div></div>
+          <div class="attach-field"><label><i class="req">*</i>招标文件：</label><div class="upload-mini" data-upload></div></div>
+          <div class="attach-field"><label><i class="req">*</i>中标通知书：</label><div class="upload-mini" data-upload></div></div>
+          <div class="attach-field"><label><i class="req">*</i>施工合同：</label><div class="upload-mini" data-upload></div></div>
+          <div class="attach-field"><label>审计财报：</label><div class="upload-mini" data-upload></div></div>
+          <div class="attach-field"><label>财务报告：</label><div class="upload-mini" data-upload></div></div>
+          <div class="attach-field"><label>农民工工资支付专户证明材料：</label><div class="upload-mini" data-upload></div></div>
+          <div class="attach-field"><label>其他材料：</label><div class="upload-mini" data-upload></div></div>
+        </div>
+      </section>
+
+      <div class="form-actions form-actions-center">
+        <button type="button" class="btn-solid" id="btn-confirm">确认投保</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="unit-guarantee-apply.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
 
 /* 左：部门列表面板 */
 .pane-left {
-  width: 260px;
+  width: 360px;
   flex-shrink: 0;
   padding: 0;
   overflow: hidden;
@@ -111,9 +111,146 @@
 }
 
 .dept-sub .dept-item {
-  padding-left: 42px;
+  padding-left: 34px;
   height: 38px;
   font-size: 13px;
+}
+
+/* 三级缩进：区县 */
+.dept-sub .dept-sub .dept-item {
+  padding-left: 52px;
+  font-size: 12px;
+}
+
+/* 层级标签 */
+.dept-level-tag {
+  flex: none;
+  font-size: 10px;
+  line-height: 14px;
+  padding: 0 5px;
+  border-radius: 3px;
+  color: #909399;
+  background: #f0f2f5;
+}
+.dept-item.active .dept-level-tag {
+  color: #1e6df0;
+  background: #d9e8ff;
+}
+.dept-item.level-1 .dept-level-tag { color: #e8820c; background: #fff3e8; }
+.dept-item.level-1.has-sub .dept-level-tag { color: #e8820c; background: #fff3e8; }
+
+/* ========== 三级树形控件（复选框 + 折叠 + 连接线） ========== */
+.dept-tree {
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px;
+  max-height: 640px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-size: 13px;
+}
+.dept-tree .tree-node { position: relative; }
+.dept-tree .tree-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding-right: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  color: #5a6478;
+  border-radius: 4px;
+  user-select: none;
+}
+.dept-tree .tree-row:hover { background: #fafbff; }
+.dept-tree .tree-row.active { background: #ecf2ff; color: #1e6df0; }
+.dept-tree .tree-row.tree-disabled { opacity: 0.5; }
+.dept-tree .tree-row.tree-disabled .tree-name { text-decoration: line-through; }
+.dept-tree .tree-row.active .tree-name { color: #1e6df0; font-weight: 600; }
+
+/* 展开/折叠方框按钮 */
+.tree-toggle {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  line-height: 13px;
+  text-align: center;
+  border: 1px solid #c8cdd6;
+  background: #fff;
+  color: #5a6478;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+.tree-toggle:hover { border-color: #1e6df0; color: #1e6df0; }
+.tree-toggle-placeholder { flex: none; width: 15px; height: 15px; }
+
+/* 复选框 */
+.tree-check {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #1e6df0;
+  cursor: pointer;
+}
+
+/* 单选圆点 */
+.tree-radio {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #c0c4cc;
+  border-radius: 50%;
+  background: #fff;
+  position: relative;
+}
+.tree-row.active .tree-radio { border-color: #1e6df0; }
+.tree-row.active .tree-radio::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: #1e6df0;
+}
+
+/* 文件夹 / 文件图标 */
+.tree-folder,
+.tree-file {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: #e8a33d;
+}
+.tree-file { color: #909399; }
+
+.tree-name { padding: 0 2px; }
+.tree-tag {
+  flex: none;
+  font-size: 10px;
+  line-height: 14px;
+  padding: 0 4px;
+  border-radius: 3px;
+  color: #909399;
+  background: #f0f2f5;
+}
+.tree-row.active .tree-tag { color: #1e6df0; background: #d9e8ff; }
+
+/* 子节点：左侧虚线连接 + 缩进 */
+.tree-children {
+  list-style: none;
+  margin: 0 0 0 6px;
+  padding: 0 0 0 10px;
+  border-left: 1px dashed #c8cdd6;
+}
+.tree-children[hidden] { display: none; }
+
+/* 深层节点压缩间距，名称过长省略并带 title */
+.tree-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .dept-sub .dept-item.active::before {
@@ -188,6 +325,47 @@
 }
 
 .modal-body .perm-radio { font-size: 14px; padding: 9px 10px; }
+
+/* 部门表单行 */
+.form-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.form-row[hidden] { display: none; }
+.form-row:last-child { margin-bottom: 0; }
+.form-label {
+  flex: none;
+  width: 92px;
+  text-align: right;
+  font-size: 13px;
+  color: #606266;
+}
+.form-label .req { color: #f56c6c; font-style: normal; margin-right: 2px; }
+.form-input,
+.form-select {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 13px;
+  color: #303133;
+  outline: none;
+}
+.form-input:focus,
+.form-select:focus { border-color: #1e6df0; }
+.form-select:disabled { background: #f5f7fa; color: #909399; }
+#dept-modal[hidden] { display: none; }
+
+/* 账号表单：两列 */
+.account-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+.account-form-grid .form-row { margin-bottom: 14px; }
+.account-form-grid .form-label { width: 78px; }
+#account-modal[hidden] { display: none; }
 
 .modal-foot {
   display: flex;
@@ -279,8 +457,8 @@
 .col-actions {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 12px;
+  flex-wrap: nowrap;
+  gap: 10px;
   white-space: nowrap;
 }
 

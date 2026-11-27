@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>保证金核定 - 农民工工资电子保函服务平台</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="deposit-assess.css" />
+</head>
+<body class="admin-body-page">
+  <div class="admin-layout">
+    <!-- 顶部条 -->
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div class="header-logo">农民工工资电子保函服务平台</div>
+        <div class="header-user" id="header-user">
+          <span class="user-avatar">超</span>
+          <span class="user-name">超管</span>
+          <svg class="user-caret" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+            <path fill="currentColor" d="M7 10l5 5 5-5z"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-wrap">
+      <!-- 左侧监管菜单 -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">监管菜单</span>
+          <span class="sidebar-collapse-caret" id="caret-toggle" title="折叠菜单">▲</span>
+        </div>
+        <ul class="sidebar-menu">
+          <li class="menu-item has-sub open" data-key="oversight">
+            <span>监管菜单</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-1" data-key="unit">施工单位管理</li>
+          <li class="menu-item level-1" data-key="org">金融机构管理</li>
+          <li class="menu-item level-1" data-key="product">金融产品管理</li>
+          <li class="menu-item level-1" data-key="project">项目管理</li>
+          <li class="menu-item level-1 has-sub open" data-key="guarantee">
+            <span>保函管理</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-2 active" data-key="deposit-assess">保证金核定</li>
+          <li class="menu-item level-2" data-key="guarantee-order">保函订单管理</li>
+          <li class="menu-item level-2" data-key="guarantee-expire">到期提醒</li>
+          <li class="menu-item level-2" data-key="guarantee-delay">延期管理</li>
+          <li class="menu-item level-2" data-key="guarantee-claim">理赔管理</li>
+          <li class="menu-item level-1" data-key="stat">数据统计</li>
+          <li class="menu-item has-sub open" data-key="ops">
+            <span>运营管理</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-1 has-sub open" data-key="portal">
+            <span>门户管理</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-2" data-key="carousel">轮播图管理</li>
+          <li class="menu-item level-2" data-key="publish">发布内容管理</li>
+          <li class="menu-item level-2" data-key="verify">保函验真</li>
+          <li class="menu-item level-1 has-sub open" data-key="system">
+            <span>系统管理</span>
+            <i class="menu-arrow"></i>
+          </li>
+          <li class="menu-item level-2" data-key="log">操作日志</li>
+          <li class="menu-item level-2" data-key="role">角色管理</li>
+          <li class="menu-item level-2" data-key="dept-user">部门与人员管理</li>
+        </ul>
+        <button class="sidebar-collapse-btn" id="collapse-btn" title="折叠侧边栏">‹</button>
+      </aside>
+
+      <!-- 右侧内容 -->
+      <div class="admin-content">
+        <!-- 面包屑 -->
+        <div class="breadcrumb-bar">
+          <span class="crumb">监管菜单</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb">保函管理</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb current">保证金核定</span>
+        </div>
+
+        <main class="admin-main">
+          <!-- 筛选条件 -->
+          <div class="panel admin-panel">
+            <form class="filter-form" id="filter-form" onsubmit="return false;">
+              <div class="filter-item">
+                <label class="filter-label">施工单位名称</label>
+                <input type="text" class="filter-input" id="f-unit" placeholder="请输入" />
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">统一社会信用代码</label>
+                <input type="text" class="filter-input" id="f-code" placeholder="请输入" />
+              </div>
+              <div class="filter-actions">
+                <button type="button" class="btn btn-primary" id="btn-search">
+                  <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                    <path fill="currentColor" d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>
+                  </svg>
+                  查询
+                </button>
+                <button type="button" class="btn btn-warning" id="btn-reset">重置</button>
+                <button class="icon-btn" id="btn-settings" title="列设置">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.4-1-2 3.4L4.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 数据表格 -->
+          <div class="panel">
+            <table class="data-table deposit-table" id="data-table">
+              <thead>
+                <tr>
+                  <th class="th-check" style="width:44px;"><label class="th-check-box"><input type="checkbox" id="check-all" /><span class="th-check-mark"></span></label></th>
+                  <th class="th-sort" data-sort="applyNo" style="width:190px;">申报编号 <i class="sort-icon"></i></th>
+                  <th class="th-sort" data-sort="projectName" style="width:180px;">项目名称 <i class="sort-icon"></i></th>
+                  <th class="th-sort" data-sort="dept" style="width:140px;">监管行业部门 <i class="sort-icon"></i></th>
+                  <th class="th-sort" data-sort="unit" style="width:220px;">施工单位名称 <i class="sort-icon"></i></th>
+                  <th class="th-sort" data-sort="address" style="width:240px;">工程详细地址 <i class="sort-icon"></i></th>
+                  <th class="th-sort" data-sort="status" style="width:110px;">核定状态 <i class="sort-icon"></i></th>
+                  <th class="th-sort" data-sort="rate" style="width:130px;">缴纳比例(%) <i class="sort-icon"></i></th>
+                  <th class="th-sort" data-sort="amount" style="width:140px;">保证金金额(元) <i class="sort-icon"></i></th>
+                  <th style="width:150px;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="deposit-tbody"></tbody>
+            </table>
+            <div class="pager" id="deposit-pager">
+              <span class="pager-info">共 <em id="total-count">4</em> 条</span>
+              <span class="pager-size">10条/页 <i class="caret"></i></span>
+              <button class="pg-btn prev" id="pg-prev" disabled>‹</button>
+              <span class="pg-nums" id="pg-nums"></span>
+              <button class="pg-btn next" id="pg-next" disabled>›</button>
+              <span class="pager-info">前往 <input type="text" id="pg-jump" value="1" /> 页</span>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidebar.js"></script>
+  <script src="deposit-assess.js"></script>
+</body>
+</html>

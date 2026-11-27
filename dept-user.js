@@ -1,9 +1,14 @@
 /* ========== 侧边栏菜单 -> 页面映射 ========== */
 const menuPageMap = {
-  product: 'admin.html',
-  project: 'project.html',
-  stat: 'stats.html',
-  'dept-user': 'dept-user.html'
+  product: '金融产品管理.html',
+  project: '项目列表.html',
+  stat: '数据统计.html',
+  'dept-user': '部门与人员管理.html',
+  'deposit-assess': '保证金核定.html',
+  'guarantee-order': '保函订单管理.html',
+  'guarantee-expire': '到期提醒.html',
+  'guarantee-delay': '延期管理.html',
+  'guarantee-claim': '理赔管理.html'
 };
 
 /* 面包屑：key -> 完整路径 */
@@ -13,6 +18,11 @@ const breadcrumbMap = {
   product: '监管菜单 / 金融产品管理',
   project: '监管菜单 / 项目管理',
   guarantee: '监管菜单 / 保函管理',
+  'deposit-assess': '监管菜单 / 保函管理 / 保证金核定',
+  'guarantee-order': '监管菜单 / 保函管理 / 保函订单管理',
+  'guarantee-expire': '监管菜单 / 保函管理 / 到期提醒',
+  'guarantee-delay': '监管菜单 / 保函管理 / 延期管理',
+  'guarantee-claim': '监管菜单 / 保函管理 / 理赔管理',
   stat: '监管菜单 / 数据统计',
   ops: '运营管理',
   portal: '运营管理 / 门户管理',
@@ -41,12 +51,25 @@ function renderBreadcrumb(path) {
   bar.innerHTML = html;
 }
 
-/* ========== 部门与人员数据 ========== */
-const departments = [
-  { id: 0, name: '陕西省农民工工资保函平台' },
-  { id: 1, name: '西安人社局', parent: 0 },
-  { id: 2, name: '汉中人社局', parent: 0 }
-];
+/* ========== 部门与人员数据（组织树数据见 departments.js） ========== */
+/* 组织层级及父子关系（用于新增/编辑时自动推导） */
+const DEPT_LEVELS = ['省', '市', '分组', '区县', '机构', '部门'];
+const CHILD_LEVELS = {
+  省: ['市'],
+  市: ['机构', '分组'],
+  分组: ['区县'],
+  区县: ['机构'],
+  机构: ['部门'],
+  部门: []
+};
+const PARENT_LEVELS = {
+  省: [],
+  市: ['省'],
+  分组: ['市'],
+  区县: ['分组'],
+  机构: ['市', '区县'],
+  部门: ['机构']
+};
 
 const PERM_OPTIONS = ['全部数据', '本部门及以下数据', '本人数据'];
 
@@ -54,7 +77,6 @@ const employees = [
   {
     account: 'xian_admin',
     name: '张监管',
-    nickname: '监管小张',
     contact: '-',
     deptId: 1,
     status: '正常',
@@ -66,7 +88,6 @@ const employees = [
   {
     account: 'super',
     name: '超管',
-    nickname: 'Super',
     contact: '-',
     deptId: 0,
     status: '正常',
@@ -94,7 +115,7 @@ function renderTable() {
   total.textContent = filtered.length;
 
   if (filtered.length === 0) {
-    tbody.innerHTML = '<tr class="empty-row"><td colspan="11">暂无匹配数据</td></tr>';
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="10">暂无匹配数据</td></tr>';
     renderPager(filtered.length);
     return;
   }
@@ -105,7 +126,6 @@ function renderTable() {
         <tr>
           <td>${row.account || '-'}</td>
           <td>${row.name || '-'}</td>
-          <td>${row.nickname || '-'}</td>
           <td class="col-contact">${row.contact || '-'}</td>
           <td class="col-dept" title="${getDeptName(row.deptId)}">${getDeptName(row.deptId)}</td>
           <td><span class="tag ${row.status === '正常' ? 'tag-success' : 'tag-danger'}">${row.status}</span></td>
@@ -116,9 +136,7 @@ function renderTable() {
           <td>
             <div class="col-actions">
               <a class="act-link" data-act="edit" data-id="${row.account}">编辑</a>
-              <a class="act-link" data-act="edit-account" data-id="${row.account}">编辑账号</a>
               <a class="act-link" data-act="reset-pwd" data-id="${row.account}">重置密码</a>
-              <a class="act-link" data-act="perm" data-id="${row.account}">数据权限</a>
               <a class="act-link danger" data-act="disable" data-id="${row.account}">禁用</a>
               <a class="act-link danger" data-act="dimission" data-id="${row.account}">离职</a>
             </div>
@@ -195,22 +213,117 @@ function renderPager(total) {
   if (jump) jump.value = state.page;
 }
 
-/* ========== 部门列表交互 ========== */
+/* ========== 部门树交互（复选框 + 折叠 + 选中） ========== */
 function bindDeptList() {
-  const items = document.querySelectorAll('#dept-list .dept-item');
-  items.forEach((item) => {
-    item.addEventListener('click', () => {
-      if (item.classList.contains('has-sub')) {
-        item.classList.toggle('open');
-        const sub = item.parentElement.querySelector('.dept-sub');
-        if (sub) sub.hidden = !item.classList.contains('open');
-        return;
-      }
-      items.forEach((i) => i.classList.remove('active'));
-      item.classList.add('active');
-      state.selectedDept = +item.dataset.dept;
+  const rows = document.querySelectorAll('#dept-tree .tree-row');
+  rows.forEach((row) => {
+    row.addEventListener('click', (e) => {
+      // 点击复选框/折叠按钮时不触发选中
+      if (e.target.closest('.tree-check') || e.target.closest('.tree-toggle')) return;
+      rows.forEach((r) => r.classList.remove('active'));
+      row.classList.add('active');
+      state.selectedDept = +row.dataset.dept;
     });
   });
+
+  document.querySelectorAll('#dept-tree .tree-toggle').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const li = btn.closest('.tree-node');
+      const sub = li.querySelector(':scope > .tree-children');
+      if (!sub) return;
+      const willOpen = sub.hidden;
+      sub.hidden = !willOpen;
+      btn.textContent = willOpen ? '−' : '+';
+    });
+  });
+}
+
+/* ========== 部门新增/编辑弹窗（省 / 市 / 区县） ========== */
+let deptModalMode = 'add';
+let deptModalId = null;
+
+function openDeptModal(mode) {
+  const selected = departments.find((d) => d.id === state.selectedDept);
+  if (!selected) {
+    alert('请先在左侧组织树中选择一个部门');
+    return;
+  }
+  deptModalMode = mode;
+  const levelSel = document.getElementById('dm-level');
+  document.getElementById('dept-modal-title').textContent = mode === 'add' ? '新增部门' : '编辑部门';
+
+  if (mode === 'add') {
+    const children = CHILD_LEVELS[selected.level] || [];
+    if (!children.length) {
+      alert('当前部门为末级（部门级），不能再新增下级部门');
+      return;
+    }
+    levelSel.value = children[0];
+    document.getElementById('dm-name').value = '';
+    document.getElementById('dm-order').value = '';
+    document.getElementById('dm-status').value = '正常';
+    deptModalId = null;
+    renderDeptParentOptions(levelSel.value, selected.id);
+  } else {
+    deptModalId = selected.id;
+    levelSel.value = selected.level;
+    document.getElementById('dm-name').value = selected.name;
+    document.getElementById('dm-order').value = selected.order != null ? selected.order : '';
+    document.getElementById('dm-status').value = selected.status || '正常';
+    renderDeptParentOptions(selected.level, selected.parent);
+  }
+
+  levelSel.disabled = mode === 'edit';
+  document.getElementById('dept-modal').hidden = false;
+}
+
+function closeDeptModal() {
+  document.getElementById('dept-modal').hidden = true;
+}
+
+function renderDeptParentOptions(level, selectedParent) {
+  const parentSel = document.getElementById('dm-parent');
+  const allowed = PARENT_LEVELS[level] || [];
+  const candidates = departments.filter((d) => allowed.indexOf(d.level) !== -1);
+  parentSel.innerHTML =
+    '<option value="">无（顶级部门）</option>' +
+    candidates.map((d) => `<option value="${d.id}">${d.name}</option>`).join('');
+  parentSel.value = selectedParent == null ? '' : String(selectedParent);
+}
+
+function submitDeptModal() {
+  const name = document.getElementById('dm-name').value.trim();
+  if (!name) {
+    alert('请输入部门名称');
+    return;
+  }
+  const level = document.getElementById('dm-level').value;
+  const parentVal = document.getElementById('dm-parent').value;
+  const parent = parentVal === '' ? null : +parentVal;
+  const orderVal = document.getElementById('dm-order').value.trim();
+  const order = orderVal === '' ? 0 : +orderVal;
+  const status = document.getElementById('dm-status').value;
+
+  // 校验：同一上级下部门名称不可重复
+  const dup = departments.some((d) => d.name === name && d.parent === parent && d.id !== deptModalId);
+  if (dup) {
+    alert('同一上级部门下已存在同名部门');
+    return;
+  }
+
+  if (deptModalMode === 'add') {
+    const newId = Math.max(...departments.map((d) => d.id)) + 1;
+    departments.push({ id: newId, name, level, parent, order, status, collapsed: false });
+    state.selectedDept = newId;
+  } else {
+    const dept = departments.find((d) => d.id === deptModalId);
+    if (dept) Object.assign(dept, { name, level, parent, order, status });
+  }
+  closeDeptModal();
+  renderDeptTree(document.getElementById('dept-tree'), { selectedId: state.selectedDept });
+  bindDeptList();
+  alert(deptModalMode === 'add' ? '部门新增成功' : '部门修改成功');
 }
 
 /* ========== 数据权限：按人员分配（通过操作列弹窗维护） ========== */
@@ -237,14 +350,92 @@ function handleAction(e) {
     openPermModal(id);
     return;
   }
-  const labels = {
-    edit: '编辑',
-    'edit-account': '编辑账号',
-    'reset-pwd': '重置密码',
-    disable: '禁用',
-    dimission: '离职'
+  if (act === 'edit' || act === 'edit-account') {
+    openAccountModal('edit', id);
+    return;
+  }
+  if (act === 'reset-pwd') {
+    const emp = employees.find((x) => x.account === id);
+    if (emp) alert(`已重置账号「${id}」的密码（演示占位）`);
+    return;
+  }
+  const labels = { disable: '禁用', dimission: '离职' };
+  const emp = employees.find((x) => x.account === id);
+  if (emp && act === 'disable') emp.status = emp.status === '禁用' ? '正常' : '禁用';
+  if (emp && act === 'dimission') emp.dimission = emp.dimission === '是' ? '否' : '是';
+  if (emp) renderTable();
+  else alert(`操作：${labels[act] || act}（账号：${id}）`);
+}
+
+/* ========== 账号新增 / 编辑弹窗 ========== */
+let accountModalMode = 'add';
+let accountModalId = null;
+
+function fillDeptSelect(select, selectedId) {
+  select.innerHTML = departments
+    .map((d) => `<option value="${d.id}">${'　'.repeat(d.level === '区县' ? 2 : d.level === '市' ? 1 : 0)}${d.name}</option>`)
+    .join('');
+  select.value = String(selectedId);
+}
+
+function openAccountModal(mode, account) {
+  accountModalMode = mode;
+  const emp = mode === 'edit' ? employees.find((x) => x.account === account) : null;
+  if (mode === 'edit' && !emp) return;
+  accountModalId = emp ? emp.account : null;
+
+  document.getElementById('account-modal-title').textContent = mode === 'add' ? '新增账号' : '编辑账号';
+  document.getElementById('ac-account').value = emp ? emp.account : '';
+  document.getElementById('ac-account').disabled = mode === 'edit';
+  document.getElementById('ac-name').value = emp ? emp.name : '';
+  document.getElementById('ac-contact').value = emp ? (emp.contact === '-' ? '' : emp.contact) : '';
+  document.getElementById('ac-role').value = emp ? emp.role : '';
+  document.getElementById('ac-perm').value = emp ? emp.perm : '';
+  document.getElementById('ac-status').value = emp ? emp.status : '正常';
+  document.getElementById('ac-dimission').value = emp ? emp.dimission : '否';
+  document.getElementById('ac-password').value = '';
+  // 编辑时隐藏密码字段
+  document.getElementById('ac-password').closest('.form-row').hidden = mode === 'edit';
+
+  fillDeptSelect(document.getElementById('ac-dept'), emp ? emp.deptId : state.selectedDept);
+  document.getElementById('account-modal').hidden = false;
+}
+
+function closeAccountModal() {
+  document.getElementById('account-modal').hidden = true;
+}
+
+function submitAccountModal() {
+  const account = document.getElementById('ac-account').value.trim();
+  const name = document.getElementById('ac-name').value.trim();
+  if (!account) { alert('请输入账号'); return; }
+  if (!name) { alert('请输入姓名'); return; }
+  if (accountModalMode === 'add' && employees.some((x) => x.account === account)) {
+    alert('账号已存在，请更换'); return;
+  }
+
+  const data = {
+    account,
+    name,
+    contact: document.getElementById('ac-contact').value.trim() || '-',
+    deptId: +document.getElementById('ac-dept').value,
+    role: document.getElementById('ac-role').value,
+    perm: document.getElementById('ac-perm').value,
+    status: document.getElementById('ac-status').value,
+    dimission: document.getElementById('ac-dimission').value
   };
-  alert(`操作：${labels[act] || act}（账号：${id}）`);
+
+  if (accountModalMode === 'add') {
+    data.lastLogin = '-';
+    employees.unshift(data);
+  } else {
+    const emp = employees.find((x) => x.account === accountModalId);
+    if (emp) Object.assign(emp, data);
+  }
+  closeAccountModal();
+  state.page = 1;
+  renderTable();
+  alert(accountModalMode === 'add' ? '账号新增成功' : '账号修改成功');
 }
 
 /* ========== 数据权限维护弹窗 ========== */
@@ -300,6 +491,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!document.getElementById('emp-tbody')) return;
 
   renderTable();
+  renderDeptTree(document.getElementById('dept-tree'), { selectedId: state.selectedDept });
   bindDeptList();
   bindAdvancedToggle();
   bindPermModal();
@@ -318,9 +510,26 @@ document.addEventListener('DOMContentLoaded', () => {
     state.page = 1;
     renderTable();
   });
-  document.getElementById('btn-add').addEventListener('click', () => alert('新增人员（演示占位）'));
-  document.getElementById('btn-dept-add').addEventListener('click', () => alert('新增部门（演示占位）'));
-  document.getElementById('btn-dept-edit').addEventListener('click', () => alert('编辑部门（演示占位）'));
+  document.getElementById('btn-add').addEventListener('click', () => openAccountModal('add'));
+
+  document.getElementById('account-modal-close').addEventListener('click', closeAccountModal);
+  document.getElementById('ac-cancel').addEventListener('click', closeAccountModal);
+  document.getElementById('ac-submit').addEventListener('click', submitAccountModal);
+  document.getElementById('account-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'account-modal') closeAccountModal();
+  });
+  document.getElementById('btn-dept-add').addEventListener('click', () => openDeptModal('add'));
+  document.getElementById('btn-dept-edit').addEventListener('click', () => openDeptModal('edit'));
+
+  document.getElementById('dept-modal-close').addEventListener('click', closeDeptModal);
+  document.getElementById('dm-cancel').addEventListener('click', closeDeptModal);
+  document.getElementById('dm-submit').addEventListener('click', submitDeptModal);
+  document.getElementById('dept-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'dept-modal') closeDeptModal();
+  });
+  document.getElementById('dm-level').addEventListener('change', (e) => {
+    renderDeptParentOptions(e.target.value, null);
+  });
   document.getElementById('btn-col-settings').addEventListener('click', () => alert('列设置（演示占位）'));
 
   // 回车触发查询
@@ -379,7 +588,7 @@ document.addEventListener('DOMContentLoaded', () => {
         item.classList.add('active');
         if (breadcrumbMap[key]) renderBreadcrumb(breadcrumbMap[key]);
         const target = menuPageMap[key];
-        if (target && !location.pathname.endsWith(target)) {
+        if (target && !decodeURIComponent(location.pathname).endsWith(target)) {
           window.location.href = target;
         }
       }

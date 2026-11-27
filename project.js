@@ -1,208 +1,124 @@
-/* ========== 模拟数据：32 条项目记录 ========== */
-// 表格默认显示顺序与图一致：13, 1, 18, 28, 20, 24, 11, 27, 19, 其余顺延
-const projectOrder = [13, 1, 18, 28, 20, 24, 11, 27, 19, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 17, 21, 22, 23, 25, 26, 29, 30, 31, 32];
-
-function makeBid(n) {
-  // 标段编号示例：福建省XXXX项目{n}20251103{nn}
-  return '福建省XXXX项目' + n + '20251103' + String(n).padStart(2, '0');
-}
-
-const creators = ['系统管理员', '张监管', '李监管', '王审核', '赵录入', '陈管理'];
-
-const projectList = projectOrder.map((n) => ({
-  name: '福建省XXXX项目' + n,
-  bid: makeBid(n),
-  bought: '未购买',
-  policy: '-',
-  source: '监管部门同步',
-  creator: creators[n % creators.length],
-  createTime:
-    '2026-05-' +
-    String((n % 27) + 1).padStart(2, '0') +
-    ' ' +
-    (n % 2 ? '09' : '14') +
-    ':' +
-    String((n * 7) % 60).padStart(2, '0') +
-    ':' +
-    String((n * 13) % 60).padStart(2, '0')
-}));
-
-/* ========== 状态 ========== */
-const state = {
-  data: projectList.slice(),
-  filtered: projectList.slice(),
-  page: 1,
-  pageSize: 10,
-  sortKey: null,
-  sortDir: null // 'asc' | 'desc'
+/* ========== 单位选择弹窗 ========== */
+const unitData = {
+  construct: [
+    { name: '陕西建工集团有限公司', code: '916100002205XXXXXC', legal: '张义光', idcard: '610000196503112233' },
+    { name: '西安市XX建设公司', code: '91610100MA6X8XX2XK', legal: '张建国', idcard: '110102197810272321' },
+    { name: '陕西中建工程有限公司', code: '91610000MA6X8XX03D', legal: '陈建平', idcard: '610000197409086654' }
+  ]
 };
 
-/* ========== 渲染表格 ========== */
-function renderTable() {
-  const tbody = document.getElementById('project-tbody');
-  if (!tbody) return;
-  const total = document.getElementById('total-count');
-  const start = (state.page - 1) * state.pageSize;
-  const slice = state.filtered.slice(start, start + state.pageSize);
-  total.textContent = state.filtered.length;
+let currentPick = null;
+let defaultDeptId = null;
+let selectedDeptId = null;
 
-  if (slice.length === 0) {
-    tbody.innerHTML = '<tr class="empty-row"><td colspan="9">暂无匹配数据</td></tr>';
-    renderPager();
+/* ========== 监管行业部门选择（复用部门与人员管理组织树） ========== */
+function resolveDefaultDept() {
+  if (typeof departments === 'undefined') return;
+  const dept = departments.find((d) => d.name === '延安市住建局');
+  defaultDeptId = dept ? dept.id : null;
+  selectedDeptId = defaultDeptId;
+}
+
+function openDeptModal() {
+  if (typeof departments === 'undefined' || typeof renderDeptTree !== 'function') {
+    alert('组织树数据未加载，请刷新页面重试');
     return;
   }
-
-  tbody.innerHTML = slice
-    .map(
-      (row, idx) => `
-        <tr>
-          <td class="td-check"><label class="th-check-box"><input type="checkbox" class="row-check" data-idx="${start + idx}" /><span class="th-check-mark"></span></label></td>
-          <td class="col-name" title="${row.name}">${row.name}</td>
-          <td class="col-bid" title="${row.bid}">${row.bid}</td>
-          <td class="col-bought">${
-            row.bought === '已购买'
-              ? '<span class="buy-tag buy-yes">已购买</span>'
-              : '<span class="buy-tag buy-no">未购买</span>'
-          }</td>
-          <td class="col-policy">${row.policy || '-'}</td>
-          <td>${row.source}</td>
-          <td>${row.creator}</td>
-          <td class="col-time">${row.createTime}</td>
-          <td><button class="btn-view" data-act="view" data-idx="${start + idx}">查看详情</button></td>
-        </tr>
-      `
-    )
-    .join('');
-
-  renderPager();
+  renderDeptTree(document.getElementById('dept-tree'), { selectedId: selectedDeptId, showCheck: false });
+  document.getElementById('dept-modal-search').value = '';
+  document.getElementById('dept-modal').hidden = false;
+  bindDeptPickerEvents();
 }
 
-/* ========== 分页器 ========== */
-function renderPager() {
-  const totalPages = Math.max(1, Math.ceil(state.filtered.length / state.pageSize));
-  if (state.page > totalPages) state.page = totalPages;
-  const nums = document.getElementById('pg-nums');
-  const prev = document.getElementById('pg-prev');
-  const next = document.getElementById('pg-next');
-  const jump = document.getElementById('pg-jump');
+function closeDeptModal() {
+  document.getElementById('dept-modal').hidden = true;
+}
 
-  prev.disabled = state.page <= 1;
-  next.disabled = state.page >= totalPages;
+function selectDeptRow(row) {
+  document.querySelectorAll('#dept-tree .tree-row').forEach((r) => r.classList.remove('active'));
+  row.classList.add('active');
+  selectedDeptId = +row.dataset.dept;
+}
 
-  // 渲染页码：超过 4 个时省略中间
-  let pages = [];
-  if (totalPages <= 4) {
-    for (let i = 1; i <= totalPages; i++) pages.push(i);
-  } else {
-    pages.push(1);
-    if (state.page > 3) pages.push('…');
-    for (let i = Math.max(2, state.page - 1); i <= Math.min(totalPages - 1, state.page + 1); i++) pages.push(i);
-    if (state.page < totalPages - 2) pages.push('…');
-    pages.push(totalPages);
+function confirmDept() {
+  if (selectedDeptId == null) {
+    alert('请先选择一个监管行业部门');
+    return;
   }
-
-  nums.innerHTML = pages
-    .map((p) =>
-      p === '…'
-        ? '<span class="pg-ellipsis">…</span>'
-        : `<button class="pg-num${p === state.page ? ' active' : ''}" data-page="${p}">${p}</button>`
-    )
-    .join('');
-
-  if (jump) jump.value = state.page;
+  const dept = departments.find((d) => d.id === selectedDeptId);
+  if (!dept) return;
+  document.getElementById('pf-reg-dept').value = dept.name;
+  closeDeptModal();
 }
 
-/* ========== 筛选 ========== */
-function applyFilter() {
-  const name = (document.getElementById('f-name').value || '').trim();
-  const bid = (document.getElementById('f-bid').value || '').trim();
-  const source = document.getElementById('f-source').value;
-
-  state.filtered = state.data.filter((row) => {
-    if (name && row.name.indexOf(name) === -1) return false;
-    if (bid && row.bid.indexOf(bid) === -1) return false;
-    if (source && row.source !== source) return false;
-    return true;
+function bindDeptPickerEvents() {
+  const tree = document.getElementById('dept-tree');
+  tree.querySelectorAll('.tree-row').forEach((row) => {
+    row.addEventListener('click', (e) => {
+      if (e.target.closest('.tree-toggle')) return;
+      selectDeptRow(row);
+    });
   });
-
-  // 维持当前排序
-  if (state.sortKey) applySort();
-  state.page = 1;
-  renderTable();
-}
-
-function resetFilter() {
-  document.getElementById('f-name').value = '';
-  document.getElementById('f-bid').value = '';
-  document.getElementById('f-source').value = '';
-  state.filtered = state.data.slice();
-  state.sortKey = null;
-  state.sortDir = null;
-  document.querySelectorAll('.th-sort').forEach((th) => th.classList.remove('asc', 'desc'));
-  state.page = 1;
-  renderTable();
-}
-
-/* ========== 排序 ========== */
-function applySort() {
-  const key = state.sortKey;
-  const dir = state.sortDir === 'asc' ? 1 : -1;
-  state.filtered.sort((a, b) => {
-    const va = (a[key] || '').toString();
-    const vb = (b[key] || '').toString();
-    // 数字开头的按数字比较，否则按字符串
-    const na = parseInt(va, 10);
-    const nb = parseInt(vb, 10);
-    if (!isNaN(na) && !isNaN(nb) && /^\d+/.test(va) && /^\d+/.test(vb)) {
-      return (na - nb) * dir;
-    }
-    return va.localeCompare(vb, 'zh-CN') * dir;
+  tree.querySelectorAll('.tree-toggle').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const li = btn.closest('.tree-node');
+      const sub = li.querySelector(':scope > .tree-children');
+      if (!sub) return;
+      const willOpen = sub.hidden;
+      sub.hidden = !willOpen;
+      btn.textContent = willOpen ? '−' : '+';
+    });
   });
 }
 
-function handleSort(e) {
-  const th = e.target.closest('.th-sort');
-  if (!th) return;
-  const key = th.dataset.sort;
-  if (state.sortKey === key) {
-    state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
-  } else {
-    state.sortKey = key;
-    state.sortDir = 'asc';
-  }
-  document.querySelectorAll('.th-sort').forEach((el) => el.classList.remove('asc', 'desc'));
-  th.classList.add(state.sortDir);
-
-  // 重新基于当前筛选结果排序
-  const name = (document.getElementById('f-name').value || '').trim();
-  const bid = (document.getElementById('f-bid').value || '').trim();
-  const source = document.getElementById('f-source').value;
-  state.filtered = state.data.filter((row) => {
-    if (name && row.name.indexOf(name) === -1) return false;
-    if (bid && row.bid.indexOf(bid) === -1) return false;
-    if (source && row.source !== source) return false;
-    return true;
-  });
-  applySort();
-  state.page = 1;
-  renderTable();
+function openUnitModal(type) {
+  currentPick = type;
+  document.getElementById('modal-title').textContent = '选择施工(总承包)单位';
+  document.getElementById('modal-search').value = '';
+  renderUnitList('');
+  document.getElementById('unit-modal').hidden = false;
 }
 
-/* ========== 操作处理 ========== */
-function handleAction(e) {
-  const view = e.target.closest('[data-act="view"]');
-  if (!view) return;
-  const idx = +view.dataset.idx;
-  const row = state.filtered[idx] || state.data[idx];
-  if (row) alert(`查看详情：${row.name}（${row.bid}）`);
+function closeUnitModal() {
+  document.getElementById('unit-modal').hidden = true;
+  currentPick = null;
+}
+
+function fillUnit(unit) {
+  const prefix = currentPick;
+  document.querySelector(`[data-pick="${prefix}"]`).value = unit.name;
+  document.querySelector(`[data-fill="${prefix}-code"]`).value = unit.code;
+  document.querySelector(`[data-fill="${prefix}-legal"]`).value = unit.legal;
+  document.querySelector(`[data-fill="${prefix}-idcard"]`).value = unit.idcard;
+  closeUnitModal();
+}
+
+function renderUnitList(keyword) {
+  const list = document.getElementById('modal-list');
+  const kw = (keyword || '').trim();
+  const rows = (unitData[currentPick] || []).filter((u) => !kw || u.name.indexOf(kw) !== -1);
+  list.innerHTML = rows.length
+    ? rows
+        .map(
+          (u, i) =>
+            `<li data-idx="${i}" title="统一社会信用代码：${u.code}">${u.name}</li>`
+        )
+        .join('')
+    : '<li class="empty">暂无匹配单位</li>';
 }
 
 /* ========== 侧边栏菜单 -> 页面映射 ========== */
 const menuPageMap = {
-  product: 'admin.html',
-  project: 'project.html',
-  stat: 'stats.html',
-  'dept-user': 'dept-user.html'
+  product: '金融产品管理.html',
+  project: '项目列表.html',
+  stat: '数据统计.html',
+  'dept-user': '部门与人员管理.html',
+  'deposit-assess': '保证金核定.html',
+  'guarantee-order': '保函订单管理.html',
+  'guarantee-expire': '到期提醒.html',
+  'guarantee-delay': '延期管理.html',
+  'guarantee-claim': '理赔管理.html'
 };
 
 /* 面包屑：key -> 完整路径 */
@@ -212,6 +128,11 @@ const breadcrumbMap = {
   product: '监管菜单 / 金融产品管理',
   project: '监管菜单 / 项目管理',
   guarantee: '监管菜单 / 保函管理',
+  'deposit-assess': '监管菜单 / 保函管理 / 保证金核定',
+  'guarantee-order': '监管菜单 / 保函管理 / 保函订单管理',
+  'guarantee-expire': '监管菜单 / 保函管理 / 到期提醒',
+  'guarantee-delay': '监管菜单 / 保函管理 / 延期管理',
+  'guarantee-claim': '监管菜单 / 保函管理 / 理赔管理',
   stat: '监管菜单 / 数据统计',
   ops: '运营管理',
   portal: '运营管理 / 门户管理',
@@ -229,7 +150,7 @@ function renderBreadcrumb(path) {
   const bar = document.querySelector('.breadcrumb-bar');
   if (!bar) return;
   const parts = path.split('/').map((s) => s.trim());
-  const html = parts
+  bar.innerHTML = parts
     .map((p, idx) => {
       const isLast = idx === parts.length - 1;
       const cls = isLast ? 'crumb current' : 'crumb';
@@ -237,106 +158,88 @@ function renderBreadcrumb(path) {
       return `<span class="${cls}">${p}</span>${sep}`;
     })
     .join('');
-  bar.innerHTML = html;
-}
-
-/* ========== 全选 / 反选 ========== */
-function handleCheckAll() {
-  const all = document.getElementById('check-all');
-  if (!all) return;
-  all.addEventListener('change', () => {
-    document.querySelectorAll('.row-check').forEach((cb) => {
-      cb.checked = all.checked;
-    });
-  });
 }
 
 /* ========== 初始化 ========== */
 document.addEventListener('DOMContentLoaded', () => {
-  if (!document.getElementById('project-tbody')) return;
+  if (!document.getElementById('project-form')) return;
 
-  renderTable();
+  resolveDefaultDept();
 
-  document.getElementById('btn-search').addEventListener('click', applyFilter);
-  document.getElementById('btn-reset').addEventListener('click', resetFilter);
-  document.getElementById('btn-import').addEventListener('click', () => {
-    alert('导入项目（演示占位）');
-  });
-  document.getElementById('btn-col-settings').addEventListener('click', () => alert('列设置（演示占位）'));
-  document.getElementById('btn-col-settings-2').addEventListener('click', () => alert('列设置（演示占位）'));
+  // 新增 / 编辑态：由列表页跳转时通过 URL 参数携带
+  const params = new URLSearchParams(location.search);
+  const isEdit = params.get('mode') === 'edit';
+  const editName = params.get('name');
+  document.getElementById('form-title').textContent = isEdit ? '编辑项目' : '新增项目';
+  if (isEdit && editName) {
+    document.querySelector('.pf-field .pf-input').value = editName;
+  }
 
-  ['f-name', 'f-bid'].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('keydown', (e) => { if (e.key === 'Enter') applyFilter(); });
-  });
-
-  document.getElementById('data-table').addEventListener('click', (e) => {
-    handleAction(e);
-    handleSort(e);
+  document.querySelectorAll('.pf-pick').forEach((el) => {
+    el.addEventListener('click', () => openUnitModal(el.dataset.pick));
   });
 
-  // 分页
-  document.getElementById('project-pager').addEventListener('click', (e) => {
-    const numBtn = e.target.closest('.pg-num');
-    if (numBtn) {
-      state.page = +numBtn.dataset.page;
-      renderTable();
-      return;
-    }
-    if (e.target.id === 'pg-prev' && state.page > 1) {
-      state.page--;
-      renderTable();
-    } else if (e.target.id === 'pg-next') {
-      const totalPages = Math.ceil(state.filtered.length / state.pageSize);
-      if (state.page < totalPages) {
-        state.page++;
-        renderTable();
-      }
-    }
+  document.getElementById('modal-close').addEventListener('click', closeUnitModal);
+  document.getElementById('unit-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'unit-modal') closeUnitModal();
+  });
+  document.getElementById('modal-search').addEventListener('input', (e) => renderUnitList(e.target.value));
+  document.getElementById('modal-list').addEventListener('click', (e) => {
+    const li = e.target.closest('li[data-idx]');
+    if (!li) return;
+    const unit = unitData[currentPick][+li.dataset.idx];
+    if (unit) fillUnit(unit);
   });
 
-  document.getElementById('pg-jump').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      const p = parseInt(e.target.value, 10);
-      const totalPages = Math.ceil(state.filtered.length / state.pageSize);
-      if (p >= 1 && p <= totalPages) {
-        state.page = p;
-        renderTable();
-      }
-    }
+  document.getElementById('pf-reg-dept').addEventListener('click', openDeptModal);
+  document.getElementById('dept-modal-close').addEventListener('click', closeDeptModal);
+  document.getElementById('dept-modal-cancel').addEventListener('click', closeDeptModal);
+  document.getElementById('dept-modal-confirm').addEventListener('click', confirmDept);
+  document.getElementById('dept-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'dept-modal') closeDeptModal();
+  });
+  document.getElementById('dept-modal-search').addEventListener('input', (e) => {
+    renderDeptTree(document.getElementById('dept-tree'), {
+      selectedId: selectedDeptId,
+      keyword: e.target.value,
+      showCheck: false
+    });
+    bindDeptPickerEvents();
   });
 
-  handleCheckAll();
+  document.getElementById('btn-locate').addEventListener('click', () => alert('地图定位（演示占位）'));
+
+  document.getElementById('btn-form-reset').addEventListener('click', () => {
+    document.getElementById('project-form').reset();
+    selectedDeptId = defaultDeptId;
+  });
+  document.getElementById('btn-form-save').addEventListener('click', () => alert('项目信息草稿已保存'));
+  document.getElementById('btn-form-submit').addEventListener('click', () => alert('项目信息已提交'));
 
   // 侧边栏：菜单项点击切换激活态并跳转对应页面
   document.querySelectorAll('.sidebar-menu .menu-item').forEach((item) => {
     item.addEventListener('click', () => {
       const key = item.dataset.key;
-      // has-sub 父节点：仅折叠/展开，不跳转
       if (item.classList.contains('has-sub')) {
         item.classList.toggle('open');
         return;
       }
-      // 叶子节点：设激活态、更新面包屑、跳转
       document.querySelectorAll('.sidebar-menu .menu-item').forEach((i) => i.classList.remove('active'));
       item.classList.add('active');
       if (key && breadcrumbMap[key]) renderBreadcrumb(breadcrumbMap[key]);
       const target = menuPageMap[key];
-      if (target && !location.pathname.endsWith(target)) {
+      if (target && !decodeURIComponent(location.pathname).endsWith(target)) {
         window.location.href = target;
       }
     });
   });
-  });
 
-  // 侧边栏：折叠按钮
   const layout = document.querySelector('.admin-layout');
   const collapseBtn = document.getElementById('collapse-btn');
   if (collapseBtn && layout) {
     collapseBtn.addEventListener('click', () => layout.classList.toggle('collapsed'));
   }
 
-  // 侧边栏：标题折叠 caret 方向切换
   const caretToggle = document.getElementById('caret-toggle');
   if (caretToggle) {
     caretToggle.addEventListener('click', () => {
