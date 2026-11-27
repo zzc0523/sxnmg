@@ -185,9 +185,9 @@ function bindFloatingLogin() {
   const panel = document.getElementById('floating-login');
   if (!panel) return;
   const targetMap = {
-    unit: null,        // 施工单位：暂未对接页面
+    unit: '施工单位端.html',      // 施工单位 -> 施工单位端首页
     regulator: '金融产品管理.html', // 监管部门 -> 金融产品管理
-    finance: null      // 金融机构：暂未对接页面
+    finance: null                  // 金融机构：暂未对接页面
   };
   panel.querySelectorAll('.login-item').forEach((item) => {
     item.addEventListener('click', () => {
